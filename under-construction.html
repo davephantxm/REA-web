@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Construction</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ── Floating pill background (identical to other pages) ── */
+        @keyframes float-pill {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Page layout ── */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Unbounded', sans-serif;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* header placeholder takes natural height */
+        #header { flex-shrink: 0; }
+
+        /* main grows to fill space between header and footer */
+        .uc-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 20;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        /* footer sticks to bottom */
+        #footer { flex-shrink: 0; }
+
+        /* ── Animated gear / cog SVG ── */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-rev {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(-360deg); }
+        }
+        .gear-outer { animation: spin-slow     14s linear infinite; transform-origin: center; }
+        .gear-inner { animation: spin-slow-rev 10s linear infinite; transform-origin: center; }
+
+        /* ── Text animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up-1 { opacity: 0; animation: fadeUp 0.9s ease-out 0.2s forwards; }
+        .fade-up-2 { opacity: 0; animation: fadeUp 0.9s ease-out 0.5s forwards; }
+        .fade-up-3 { opacity: 0; animation: fadeUp 0.9s ease-out 0.8s forwards; }
+        .fade-up-4 { opacity: 0; animation: fadeUp 0.9s ease-out 1.1s forwards; }
+
+        /* ── Marquee ticker ── */
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            overflow: hidden;
+            border-top: 1.5px solid #e5e7eb;
+            border-bottom: 1.5px solid #e5e7eb;
+            background: #fff;
+            padding: 14px 0;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        .marquee-inner {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+            width: max-content;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 40px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #006438;
+        }
+        .marquee-dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #006438;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ── Progress bar decoration ── */
+        .progress-bar-wrap {
+            width: min(360px, 90vw);
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 2rem auto 0;
+        }
+        @keyframes progress-pulse {
+            0%   { width: 20%; }
+            50%  { width: 75%; }
+            100% { width: 20%; }
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #006438, #00a85a);
+            border-radius: 99px;
+            animation: progress-pulse 3.5s ease-in-out infinite;
+        }
+
+        /* ── Heading ── */
+        .uc-heading {
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            font-size: clamp(3rem, 10vw, 9rem);
+            font-weight: 700;
+            color: #000;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            text-shadow: 0px 4px 50px rgba(255, 255, 255, 0.8);
+        }
+
+        .uc-sub {
+            font-family: 'Lora', serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 1.25rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .uc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0faf4;
+            border: 1.5px solid #d1fae5;
+            border-radius: 9999px;
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 2rem;
+        }
+        .uc-badge-dot {
+            width: 7px; height: 7px;
+            background: #006438;
+            border-radius: 50%;
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .uc-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2.5rem;
+            padding: 13px 28px;
+            background: #006438;
+            color: #fff;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .uc-back-btn:hover {
+            background: #004d2b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 100, 56, 0.3);
+        }
+        .uc-back-btn svg {
+            width: 15px; height: 15px;
+            stroke: currentColor; stroke-width: 2.2; fill: none;
+        }
+
+        /* gear icon wrapper */
+        .gear-wrap {
+            width: clamp(80px, 14vw, 130px);
+            height: clamp(80px, 14vw, 130px);
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Geometric Background (identical to other pages) -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        <div class="elegant-pill" style="rotate:12deg;width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:15%;left:-5%;animation-duration:15s;animation-delay:0s;"></div>
+        <div class="elegant-pill" style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;"></div>
+        <div class="elegant-pill" style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;"></div>
+        <div class="elegant-pill" style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;"></div>
+        <div class="elegant-pill" style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;"></div>
+        <div class="elegant-pill" style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;"></div>
+        <div class="elegant-pill" style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;"></div>
+        <div class="elegant-pill" style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Under Construction Main -->
+    <main class="uc-main">
+
+        <!-- Animated gear icon -->
+        <div class="gear-wrap fade-up-1">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <!-- outer cog -->
+                <g class="gear-outer">
+                    <path d="M50 18 L53 10 L47 10 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M50 82 L53 90 L47 90 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M18 50 L10 47 L10 53 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M82 50 L90 53 L90 47 Z" fill="#006438" opacity="0.15"/>
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="#006438" stroke-width="2" opacity="0.2"/>
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="#006438" stroke-width="6" opacity="0.08"/>
+                    <!-- teeth -->
+                    <rect x="46" y="10" width="8" height="14" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="46" y="76" width="8" height="14" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="10" y="46" width="14" height="8" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="76" y="46" width="14" height="8" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="21" y="21" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(45 25 28)"/>
+                    <rect x="71" y="21" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(-45 75 28)"/>
+                    <rect x="21" y="65" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(-45 25 72)"/>
+                    <rect x="71" y="65" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(45 75 72)"/>
+                    <!-- main ring -->
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="#006438" stroke-width="3" opacity="0.3"/>
+                </g>
+                <!-- inner spinning circle -->
+                <g class="gear-inner">
+                    <circle cx="50" cy="50" r="18" fill="#f0faf4" stroke="#006438" stroke-width="2.5" opacity="0.7"/>
+                    <circle cx="50" cy="50" r="10" fill="#006438" opacity="0.15"/>
+                    <circle cx="50" cy="50" r="5"  fill="#006438" opacity="0.6"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Badge -->
+        <div class="uc-badge fade-up-1">
+            <span class="uc-badge-dot"></span>
+            Page Under Construction
+        </div>
+
+        <!-- Main heading -->
+        <h1 class="uc-heading fade-up-2">Coming<br>Soon</h1>
+
+        <!-- Subtext -->
+        <p class="uc-sub fade-up-3">
+            <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Construction</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ── Floating pill background (identical to other pages) ── */
+        @keyframes float-pill {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Page layout ── */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Unbounded', sans-serif;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* header placeholder takes natural height */
+        #header { flex-shrink: 0; }
+
+        /* main grows to fill space between header and footer */
+        .uc-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 20;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        /* footer sticks to bottom */
+        #footer { flex-shrink: 0; }
+
+        /* ── Animated gear / cog SVG ── */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-rev {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(-360deg); }
+        }
+        .gear-outer { animation: spin-slow     14s linear infinite; transform-origin: center; }
+        .gear-inner { animation: spin-slow-rev 10s linear infinite; transform-origin: center; }
+
+        /* ── Text animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up-1 { opacity: 0; animation: fadeUp 0.9s ease-out 0.2s forwards; }
+        .fade-up-2 { opacity: 0; animation: fadeUp 0.9s ease-out 0.5s forwards; }
+        .fade-up-3 { opacity: 0; animation: fadeUp 0.9s ease-out 0.8s forwards; }
+        .fade-up-4 { opacity: 0; animation: fadeUp 0.9s ease-out 1.1s forwards; }
+
+        /* ── Marquee ticker ── */
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            overflow: hidden;
+            border-top: 1.5px solid #e5e7eb;
+            border-bottom: 1.5px solid #e5e7eb;
+            background: #fff;
+            padding: 14px 0;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        .marquee-inner {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+            width: max-content;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 40px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #006438;
+        }
+        .marquee-dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #006438;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ── Progress bar decoration ── */
+        .progress-bar-wrap {
+            width: min(360px, 90vw);
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 2rem auto 0;
+        }
+        @keyframes progress-pulse {
+            0%   { width: 20%; }
+            50%  { width: 75%; }
+            100% { width: 20%; }
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #006438, #00a85a);
+            border-radius: 99px;
+            animation: progress-pulse 3.5s ease-in-out infinite;
+        }
+
+        /* ── Heading ── */
+        .uc-heading {
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            font-size: clamp(3rem, 10vw, 9rem);
+            font-weight: 700;
+            color: #000;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            text-shadow: 0px 4px 50px rgba(255, 255, 255, 0.8);
+        }
+
+        .uc-sub {
+            font-family: 'Lora', serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 1.25rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .uc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0faf4;
+            border: 1.5px solid #d1fae5;
+            border-radius: 9999px;
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 2rem;
+        }
+        .uc-badge-dot {
+            width: 7px; height: 7px;
+            background: #006438;
+            border-radius: 50%;
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .uc-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2.5rem;
+            padding: 13px 28px;
+            background: #006438;
+            color: #fff;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .uc-back-btn:hover {
+            background: #004d2b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 100, 56, 0.3);
+        }
+        .uc-back-btn svg {
+            width: 15px; height: 15px;
+            stroke: currentColor; stroke-width: 2.2; fill: none;
+        }
+
+        /* gear icon wrapper */
+        .gear-wrap {
+            width: clamp(80px, 14vw, 130px);
+            height: clamp(80px, 14vw, 130px);
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Geometric Background (identical to other pages) -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        <div class="elegant-pill" style="rotate:12deg;width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:15%;left:-5%;animation-duration:15s;animation-delay:0s;"></div>
+        <div class="elegant-pill" style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;"></div>
+        <div class="elegant-pill" style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;"></div>
+        <div class="elegant-pill" style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;"></div>
+        <div class="elegant-pill" style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;"></div>
+        <div class="elegant-pill" style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;"></div>
+        <div class="elegant-pill" style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;"></div>
+        <div class="elegant-pill" style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Under Construction Main -->
+    <main class="uc-main">
+
+        <!-- Animated gear icon -->
+        <div class="gear-wrap fade-up-1">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <!-- outer cog -->
+                <g class="gear-outer">
+                    <path d="M50 18 L53 10 L47 10 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M50 82 L53 90 L47 90 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M18 50 L10 47 L10 53 Z" fill="#006438" opacity="0.15"/>
+                    <path d="M82 50 L90 53 L90 47 Z" fill="#006438" opacity="0.15"/>
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="#006438" stroke-width="2" opacity="0.2"/>
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="#006438" stroke-width="6" opacity="0.08"/>
+                    <!-- teeth -->
+                    <rect x="46" y="10" width="8" height="14" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="46" y="76" width="8" height="14" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="10" y="46" width="14" height="8" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="76" y="46" width="14" height="8" rx="3" fill="#006438" opacity="0.5"/>
+                    <rect x="21" y="21" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(45 25 28)"/>
+                    <rect x="71" y="21" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(-45 75 28)"/>
+                    <rect x="21" y="65" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(-45 25 72)"/>
+                    <rect x="71" y="65" width="8" height="14" rx="3" fill="#006438" opacity="0.4" transform="rotate(45 75 72)"/>
+                    <!-- main ring -->
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="#006438" stroke-width="3" opacity="0.3"/>
+                </g>
+                <!-- inner spinning circle -->
+                <g class="gear-inner">
+                    <circle cx="50" cy="50" r="18" fill="#f0faf4" stroke="#006438" stroke-width="2.5" opacity="0.7"/>
+                    <circle cx="50" cy="50" r="10" fill="#006438" opacity="0.15"/>
+                    <circle cx="50" cy="50" r="5"  fill="#006438" opacity="0.6"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Badge -->
+        <div class="uc-badge fade-up-1">
+            <span class="uc-badge-dot"></span>
+            Page Under Construction
+        </div>
+
+        <!-- Main heading -->
+        <h1 class="uc-heading fade-up-2">Coming<br>Soon</h1>
+
+        <!-- Subtext -->
+        <p class="uc-sub fade-up-3">
+            We're working hard to bring this page to life.
+            Check back soon for updates.
+        </p>
+
+        <!-- Animated progress bar -->
+        <div class="progress-bar-wrap fade-up-3">
+            <div class="progress-bar-fill"></div>
+        </div>
+
+        <!-- Back to home button -->
+        <a href="index.html" class="uc-back-btn fade-up-4">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Back to Home
+        </a>
+
+    </main>
+
+    <!-- Marquee ticker -->
+    <div class="marquee-track" style="position:relative; z-index:20;">
+        <div class="marquee-inner">
+            <!-- duplicated for seamless loop -->
+            <span class="marquee-item"><span class="marquee-dot"></span>Under Construction</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Coming Soon</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Rural Electrification Agency</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Powering Nigeria's Future</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>We'll Be Right Back</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Under Construction</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Coming Soon</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Rural Electrification Agency</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Powering Nigeria's Future</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>We'll Be Right Back</span>
+        </div>
+    </div>
+
+   
+
+    <!-- Footer Component -->
+    <div id="Stickyfooter"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/Stickyfooter.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false });
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+        });
+    </script>
+</body>
+</html>

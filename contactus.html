@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ── Original page animations ── */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to   { transform: translateY(0);     opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+        .animate-slide-down { animation: slideDown 0.8s ease-out forwards; }
+        .animate-fade-in    { opacity: 0; animation: fadeIn 1s ease-out forwards; }
+
+        .scroll-text-effect {
+            filter: blur(10px); opacity: 0; transform: translateY(20px);
+            transition: filter .8s linear, opacity .8s linear, transform .8s linear;
+        }
+        .is-visible .scroll-text-effect { filter: blur(0); opacity: 1; transform: translateY(0); }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content:''; position:absolute; width:0; height:2px;
+            bottom:-4px; left:0; background-color:currentColor; transition:width .3s ease;
+        }
+        .nav-link:hover::after { width:100%; }
+
+        @keyframes float-pill {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position:absolute; border-radius:9999px;
+            backdrop-filter:blur(2px);
+            border:1px solid rgba(0,100,56,.1);
+            box-shadow:0 8px 32px 0 rgba(0,100,56,.05);
+            animation:float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content:''; position:absolute; inset:0; border-radius:9999px;
+            background:radial-gradient(circle at 50% 50%, rgba(0,100,56,.15), transparent 70%);
+        }
+
+        /* ═══════════════════════════════════════════════
+           CONTACT SECTION STYLES
+        ═══════════════════════════════════════════════ */
+
+        /* ── Section wrapper ── */
+        .contact-root {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* ── Section heading shared style ── */
+        .contact-section-heading {
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            color: #111827;
+            line-height: 1.05;
+        }
+
+        .contact-green-bar {
+            width: 3.5rem;
+            height: 3px;
+            background: #006438;
+            border-radius: 2px;
+            margin: 1.25rem auto 0;
+        }
+
+        /* ═══════════════════════════════════════════════
+           MERGED GET IN TOUCH — TWO COLUMN
+        ═══════════════════════════════════════════════ */
+
+        /* Centered section intro */
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .contact-intro .contact-section-heading {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+        .contact-intro p {
+            font-size: 1.05rem;
+            color: #6b7280;
+            margin-top: .75rem;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Main two-column grid: left = form+details, right = map */
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+        @media (max-width: 960px) {
+            .contact-main-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── LEFT column ── */
+        .contact-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Contact detail cards stacked vertically */
+        .csc-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .contact-strip-card {
+            background: #fff;
+            padding: 1.4rem 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            transition: background 0.2s ease;
+            position: relative;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .contact-strip-card:last-child { border-bottom: none; }
+        .contact-strip-card:hover { background: #f8fdf9; }
+
+        .contact-strip-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 0;
+            background: #006438;
+            transition: height 0.25s cubic-bezier(.4,0,.2,1);
+        }
+        .contact-strip-card:hover::before { height: 100%; }
+
+        .csc-icon {
+            width: 40px; height: 40px;
+            background: #f0faf4;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .csc-icon svg { width: 18px; height: 18px; stroke: #006438; stroke-width: 1.7; fill: none; }
+
+        .csc-text { display: flex; flex-direction: column; gap: 2px; }
+
+        .csc-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #006438;
+        }
+        .csc-value {
+            font-size: 13.5px;
+            color: #111827;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+        .csc-value a { color: #111827; text-decoration: none; transition: color 0.15s; }
+        .csc-value a:hover { color: #006438; }
+
+        .csc-sub {
+            font-size: 11.5px;
+            color: #9ca3af;
+        }
+
+        /* Enquiry form card */
+        .enquiry-form {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 2rem 1.75rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ef-form-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        /* ── RIGHT column — Map ── */
+        .map-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-embed-wrap {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+            flex: 1;
+            min-height: 500px;
+        }
+
+        .map-embed-wrap iframe {
+            width: 100%; height: 100%; border: 0; display: block;
+            position: absolute; inset: 0;
+        }
+
+        /* Map address card overlay */
+        .map-address-card {
+            position: absolute;
+            bottom: 16px; left: 16px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.14);
+            border: 1px solid #e5e7eb;
+            max-width: 250px;
+            z-index: 10;
+        }
+        .mac-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #006438;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 5px;
+        }
+        .mac-addr {
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.55;
+        }
+        .mac-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #006438;
+            text-decoration: none;
+            border: 1px solid #d1fae5;
+            background: #f0faf4;
+            padding: 5px 12px;
+            border-radius: 20px;
+            transition: all 0.15s ease;
+        }
+        .mac-link:hover { background: #006438; color: #fff; border-color: #006438; }
+        .mac-link svg { width:12px; height:12px; stroke:currentColor; stroke-width:2; fill:none; flex-shrink:0; }
+
+        .ef-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto 1fr;
+            gap: 14px 16px;
+            flex: 1;
+            min-height: 0;
+        }
+        .ef-span2 { grid-column: span 2; }
+
+        @media (max-width: 600px) {
+            .ef-grid { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
+            .ef-span2 { grid-column: span 1; }
+        }
+
+        .ef-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .ef-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #374151;
+        }
+        .ef-label .ef-req { color: #dc2626; margin-left: 2px; }
+
+        .ef-input,
+        .ef-select,
+        .ef-textarea {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            color: #111827;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            -webkit-appearance: none;
+        }
+        .ef-input:focus, .ef-select:focus, .ef-textarea:focus {
+            border-color: #006438;
+            box-shadow: 0 0 0 3px rgba(0,100,56,.11);
+        }
+        .ef-input.ef-invalid, .ef-select.ef-invalid, .ef-textarea.ef-invalid {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220,38,38,.09);
+        }
+
+        .ef-select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        .ef-textarea {
+            resize: vertical;
+            height: 100%;
+            min-height: 0;
+            line-height: 1.6;
+        }
+
+        .ef-error {
+            font-size: 11px;
+            color: #dc2626;
+            display: none;
+        }
+
+        /* Subject pill selector */
+        .ef-pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 4px;
+        }
+        .ef-pill {
+            padding: 6px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .ef-pill:hover { border-color: #006438; color: #006438; background: #f0faf4; }
+        .ef-pill.selected { background: #006438; color: #fff; border-color: #006438; }
+
+        /* Submit button */
+        .ef-submit {
+            width: 100%;
+            padding: 13px 24px;
+            background: #006438;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            margin-top: 6px;
+        }
+        .ef-submit:hover {
+            background: #004d2b;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0,100,56,0.28);
+        }
+        .ef-submit:active { transform: translateY(0); }
+        .ef-submit svg { width:16px; height:16px; stroke:currentColor; stroke-width:2.2; fill:none; }
+
+        /* Success state */
+        .ef-success {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        .ef-success-icon {
+            width: 60px; height: 60px;
+            background: #006438;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 0 10px rgba(0,100,56,.1);
+        }
+        .ef-success-icon svg { width:28px; height:28px; stroke:#fff; stroke-width:2.5; fill:none; }
+        .ef-success h4 {
+            font-size: 20px; font-weight: 700; color: #111827;
+            font-family: 'SuisseInt','Unbounded',sans-serif;
+            letter-spacing: -0.03em; margin-bottom: 8px;
+        }
+        .ef-success p { font-size: 14px; color: #6b7280; line-height: 1.7; max-width: 320px; margin: 0 auto; }
+
+        /* ── Toast ── */
+        #contact-toast {
+            position: fixed;
+            bottom: 28px; left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #1f2937; color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px; font-weight: 500;
+            z-index: 99999; opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        #contact-toast.show {
+            opacity: 1; transform: translateX(-50%) translateY(0);
+        }
+
+        /* hover state for strip links */
+        a.csc-link-hover { transition: color .15s; }
+        a.csc-link-hover:hover { color: #006438; }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .contact-root { padding: 0 1.25rem 4rem; }
+            .map-embed-wrap { min-height: 340px; }
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        <div class="elegant-pill" style="rotate:12deg;width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:15%;left:-5%;animation-duration:15s;animation-delay:0s;"></div>
+        <div class="elegant-pill" style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;"></div>
+        <div class="elegant-pill" style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;"></div>
+        <div class="elegant-pill" style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;"></div>
+        <div class="elegant-pill" style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;"></div>
+        <div class="elegant-pill" style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;"></div>
+        <div class="elegant-pill" style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;"></div>
+        <div class="elegant-pill" style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div><main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full shadow-text"
+            style="font-family:'SuisseInt','Unbounded',sans-serif;font-size:min(16vw,12rem);color:#000;letter-spacing:-0.05em;margin-top:15vw;text-shadow:0px 4px 50px rgba(255,255,255,.8);">
+            Contact Us
+        </h1>
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color:#006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors"
+               onmouseover="this.style.color='#006438'" onmouseout="this.style.color=''">Home /</a> Contact Us
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index:10;">
+            <div class="absolute" style="top:29%;left:8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:13vw;min-width:100px;max-width:180px;aspect-ratio:4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Collage 1">
+                </div>
+            </div>
+            <div class="absolute z-10" style="top:5%;left:35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:29vw;min-width:240px;max-width:450px;aspect-ratio:4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Collage 2">
+                </div>
+            </div>
+            <div class="absolute" style="top:10%;right:2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:15vw;min-width:140px;max-width:240px;aspect-ratio:4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Collage 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hero Section -->
+    
+
+
+    <!-- ════════════════════════════════════════════════════════
+         CONTACT CONTENT SECTION — MERGED
+    ════════════════════════════════════════════════════════ -->
+    <div class="contact-root">
+
+        <!-- ── Centered heading ── -->
+        <div class="contact-intro" data-aos="fade-up" data-aos-duration="900">
+            <h2 class="contact-section-heading">Get In Touch</h2>
+            <div class="contact-green-bar"></div>
+        </div>
+
+        <!-- ── Two-column: LEFT = details + form, RIGHT = map ── -->
+        <div class="contact-main-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="contact-left-col" data-aos="fade-right" data-aos-duration="900">
+
+                <!-- Contact detail cards stacked -->
+                <div class="csc-stack">
+
+                    <!-- Address -->
+                    <div class="contact-strip-card">
+                        <div class="csc-icon">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+                        </div>
+                        <div class="csc-text">
+                            <span class="csc-label">Headquarters</span>
+                            <div class="csc-value">No. 22, Freetown Street, Wuse 2, Abuja, Nigeria.</div>
+                            <div class="csc-sub">Corporate office — main building</div>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="contact-strip-card">
+                        <div class="csc-icon">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                        </div>
+                        <div class="csc-text">
+                            <span class="csc-label">Phone</span>
+                            <div class="csc-value">
+                                <a href="tel:+2348112494040">+234 811 249 4040</a> &nbsp;·&nbsp;
+                                <a href="tel:+2348107829134">+234 810 782 9134</a> &nbsp;·&nbsp;
+                                <a href="tel:+23480020202020">+23480020202020</a>
+                                
+                            </div>
+                            <div class="csc-sub">Lines open Mon – Fri, 9 AM – 5 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="contact-strip-card">
+                        <div class="csc-icon">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                        </div>
+                        <div class="csc-text">
+                            <span class="csc-label">Email</span>
+                            <div class="csc-value"><a href="mailto:info@rea.gov.ng">info@rea.gov.ng</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="contact-strip-card">
+                        <div class="csc-icon">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                        </div>
+                        <div class="csc-text">
+                            <span class="csc-label">Office Hours</span>
+                            <div class="csc-value">Monday – Friday &nbsp;·&nbsp; 8:00 AM – 5:00 PM</div>
+                            <div class="csc-sub">Weekends &amp; public holidays: Closed</div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- end csc-stack -->
+                <!-- left COLUMN — MAP -->
+                <div class="map-embed-wrap">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.176219890459!2d7.4803!3d9.0657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0ba9a7cd6d7f%3A0xa3d3b83abc6e1aa3!2sFreetown%20St%2C%20Wuse%202%2C%20Abuja!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="REA Headquarters — No. 22 Freetown Street, Wuse 2, Abuja">
+                    </iframe>
+
+                    <!-- Overlay address card -->
+                    <div class="map-address-card">
+                        <div class="mac-title">REA Headquarters</div>
+                        <div class="mac-addr">No. 22 Freetown Street,<br>Wuse 2, Abuja, Nigeria.</div>
+                        <a class="mac-link"
+                           href="https://www.google.com/maps/search/Rural+Electrification+Agency+Abuja"
+                           target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+                            Open in Maps
+                        </a>
+                    </div>
+                </div>
+            
+            <!-- end map-column -->
+                
+
+            </div>
+            <!-- end contact-left-col -->
+
+
+            <!-- RIGHT COLUMN — MAP -->
+            <div class="map-column" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100">
+                <!-- Enquiry Form -->
+                <div class="enquiry-form">
+                    <div class="ef-form-title">Send an Enquiry</div>
+
+                    <!-- Subject pill selector -->
+                    <div style="margin-bottom:18px;">
+                        <div class="ef-label" style="margin-bottom:8px;">Subject <span class="ef-req">*</span></div>
+                        <div class="ef-pill-group" id="ef-pill-group">
+                            <div class="ef-pill" data-val="General Enquiry" onclick="selectPill(this)">General Enquiry</div>
+                            <div class="ef-pill" data-val="Stakeholder Registration" onclick="selectPill(this)">Stakeholder Registration</div>
+                            <div class="ef-pill" data-val="Programs & Funding" onclick="selectPill(this)">Programs &amp; Funding</div>
+                            <div class="ef-pill" data-val="Partnership" onclick="selectPill(this)">Partnership</div>
+                            <div class="ef-pill" data-val="Media & Press" onclick="selectPill(this)">Media &amp; Press</div>
+                            <div class="ef-pill" data-val="Other" onclick="selectPill(this)">Other</div>
+                        </div>
+                        <input type="hidden" id="ef-subject" name="subject">
+                        <div class="ef-error" id="ef-err-subject" style="margin-top:5px;">Please select a subject.</div>
+                    </div>
+
+                    <div class="ef-grid">
+
+                        <div class="ef-field">
+                            <label class="ef-label" for="ef-firstname">First Name <span class="ef-req">*</span></label>
+                            <input class="ef-input" type="text" id="ef-firstname" placeholder="e.g. Amina">
+                            <div class="ef-error" id="ef-err-firstname">Please enter your first name.</div>
+                        </div>
+
+                        <div class="ef-field">
+                            <label class="ef-label" for="ef-lastname">Last Name <span class="ef-req">*</span></label>
+                            <input class="ef-input" type="text" id="ef-lastname" placeholder="e.g. Bello">
+                            <div class="ef-error" id="ef-err-lastname">Please enter your last name.</div>
+                        </div>
+
+                        <div class="ef-field">
+                            <label class="ef-label" for="ef-email">Email Address <span class="ef-req">*</span></label>
+                            <input class="ef-input" type="email" id="ef-email" placeholder="you@company.com">
+                            <div class="ef-error" id="ef-err-email">Please enter a valid email address.</div>
+                        </div>
+
+                        <div class="ef-field">
+                            <label class="ef-label" for="ef-phone">Phone Number</label>
+                            <input class="ef-input" type="tel" id="ef-phone" placeholder="+234 800 000 0000">
+                        </div>
+
+                        <div class="ef-field ef-span2">
+                            <label class="ef-label" for="ef-org">Organisation / Company</label>
+                            <input class="ef-input" type="text" id="ef-org" placeholder="Your company or organisation name">
+                        </div>
+
+                        <div class="ef-field ef-span2">
+                            <label class="ef-label" for="ef-message">Message <span class="ef-req">*</span></label>
+                            <textarea class="ef-textarea" id="ef-message" placeholder="Please describe your enquiry in detail..."></textarea>
+                            <div class="ef-error" id="ef-err-message">Please enter your message.</div>
+                        </div>
+
+                    </div>
+
+                    <button class="ef-submit" onclick="submitEnquiry()" style="margin-top:18px;" id="ef-submit-btn">
+                        Send Enquiry
+                        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+                    </button>
+
+                    <!-- Success state -->
+                    <div class="ef-success" id="ef-success">
+                        <div class="ef-success-icon">
+                            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                        </div>
+                        <h4>Message Sent!</h4>
+                        <p>Thank you for reaching out. A member of the REA team will respond to your enquiry within 2 business days.</p>
+                    </div>
+
+                </div>
+                <!-- end enquiry-form -->
+            </div>
+            <!-- end map-column -->
+
+        </div>
+        <!-- end contact-main-grid -->
+
+    </div>
+    <!-- end contact-root -->
+
+    <!-- Zonal & Liaison Offices Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Zonal & Liaison Offices
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">Find your nearest Zonal or Liaison Office</p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 py-6">
+
+            <!-- Card 1 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    North Central Zone - Lokoja Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address: No. 3, Road 32 Aneibo Quarters Ganaja Road, Lokoja, Kogi State<br>
+                    Phone Number: +234 703 934 4748
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    North East Zone - Bauchi Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address: 2nd Floor, NIDB Building Maiduguri Road, Bauchi State<br>
+                    Phone Number: +234 803 322 3378
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    North West Zone - Dutse Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address: A307/A309 2nd Floor Federal Secretariat, Dutse, Jigawa State<br>
+                    Phone Number: +234 806 489 3202
+                </p>
+            </div>
+            <!-- Card 4 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    South East Zone - Enugu Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address: 128 Independent Layout, Enugu<br>
+                    Phone Number: 08037446154, 08037905464
+                </p>
+            </div>
+            <!-- Card 5 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    South South Zone - Calabar Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address:  No 63, Asari Eso Street, Calabar, Cross River State<br>
+                    Phone Number: +234 803 786 4390, +234 703 547 1990
+                </p>
+            </div>
+            <!-- Card 6 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    South West Zone - Oshogbo Zonal Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address:  Western Bye-Pass Ring Road, Beside Mallam Tope Furniture, Oshogbo, Osun State.<br>
+                    Phone Number: 08065556628
+                </p>
+            </div>
+            <!-- Card 7 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Lagos Liaison Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address:  7/12 Rumens Road, Ikoyi, Off Alfred Rewane Road, Ikoyi Lagos State<br>
+                    Phone Number: 08036229385
+                </p>
+            </div>
+            <!-- Card 8 -->
+             <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Kano Liaison Office
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Address:  1 Farm Centre, off Sokoto Road, Tarauni, Kano State<br>
+                    Phone Number: -
+                </p>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Parallax
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Scroll text effect
+            const targetElement = document.getElementById('about-rea-text');
+            if (targetElement) {
+                const text = targetElement.textContent.trim();
+                const words = text.split(/\s+/);
+                targetElement.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    targetElement.appendChild(span);
+                    targetElement.appendChild(document.createTextNode(' '));
+                });
+                function calculateLineDelays() {
+                    let currentLineY = -1, lineIndex = -1;
+                    targetElement.querySelectorAll('span.scroll-text-effect').forEach(span => {
+                        if (span.offsetTop > currentLineY + 5) { lineIndex++; currentLineY = span.offsetTop; }
+                        span.style.transitionDelay = `${lineIndex * 0.15}s`;
+                    });
+                }
+                setTimeout(calculateLineDelays, 150);
+                window.addEventListener('resize', calculateLineDelays);
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) e.target.classList.add('is-visible');
+                        else e.target.classList.remove('is-visible');
+                    });
+                }, { threshold: 0.2 });
+                observer.observe(targetElement);
+            }
+
+            // Spotlight hover
+            document.querySelectorAll('.spotlight-container').forEach(container => {
+                container.addEventListener('mousemove', e => {
+                    const rect = container.getBoundingClientRect();
+                    container.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    container.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+        });
+
+        /* ── Pill selector ── */
+        function selectPill(el) {
+            document.querySelectorAll('.ef-pill').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('ef-subject').value = el.getAttribute('data-val');
+            document.getElementById('ef-err-subject').style.display = 'none';
+        }
+
+        /* ── Toast ── */
+        function showContactToast(msg) {
+            const t = document.getElementById('contact-toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        /* ── Enquiry form validation & submit ── */
+        function submitEnquiry() {
+            let valid = true;
+
+            function check(id, errId, condition) {
+                const el = document.getElementById(id);
+                const err = document.getElementById(errId);
+                if (condition) {
+                    el.classList.add('ef-invalid');
+                    err.style.display = 'block';
+                    valid = false;
+                } else {
+                    el.classList.remove('ef-invalid');
+                    err.style.display = 'none';
+                }
+            }
+
+            // Subject
+            if (!document.getElementById('ef-subject').value) {
+                document.getElementById('ef-err-subject').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('ef-err-subject').style.display = 'none';
+            }
+
+            check('ef-firstname', 'ef-err-firstname', !document.getElementById('ef-firstname').value.trim());
+            check('ef-lastname',  'ef-err-lastname',  !document.getElementById('ef-lastname').value.trim());
+
+            const emailVal = document.getElementById('ef-email').value.trim();
+            check('ef-email', 'ef-err-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+            check('ef-message', 'ef-err-message', !document.getElementById('ef-message').value.trim());
+
+            if (!valid) {
+                showContactToast('Please fill in all required fields.');
+                return;
+            }
+
+            // Simulate submission
+            const btn = document.getElementById('ef-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Sending…';
+
+            setTimeout(() => {
+                // Hide form fields, show success
+                document.querySelector('.ef-grid').style.display = 'none';
+                document.querySelector('.ef-pill-group').parentElement.style.display = 'none';
+                btn.style.display = 'none';
+                document.getElementById('ef-success').style.display = 'block';
+            }, 1100);
+        }
+    </script>
+</body>
+</html>

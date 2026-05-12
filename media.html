@@ -1,0 +1,1284 @@
+--- START OF FILE Paste April 24, 2026 - 01:28AM ---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media</title>
+    <meta name="description"
+        content="Explore the specialized units of the Rural Electrification Agency (REA) of Nigeria.">
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Word-by-word scroll reveal */
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Pills */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Unit Cards & Modal ─────────────────────────────────── */
+        .unit-card {
+            border-radius: 12px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .unit-card:hover {
+            background: #f3f4f6;
+            box-shadow: 0 8px 32px rgba(0, 100, 56, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .unit-card-icon {
+            width: 100%;
+            height: 13rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 100, 56, 0.08) 0%, rgba(0, 100, 56, 0.02) 100%);
+        }
+
+        .unit-card-icon svg {
+            width: 5.5rem;
+            height: 5.5rem;
+            color: #006438;
+        }
+
+        .unit-card-body {
+            padding: 1rem 1.25rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+        }
+
+        .unit-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.35;
+        }
+
+        .unit-plus-btn {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.5rem;
+            background: #e5e7eb;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .unit-plus-btn:hover {
+            background: #d1d5db;
+        }
+
+        .unit-plus-btn svg {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        /* Overlay */
+        .unit-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #b8d4c8 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .unit-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .unit-modal-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(40px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+            margin-bottom: 2rem;
+        }
+
+        .unit-overlay.open .unit-modal-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .unit-modal-icon-band {
+            width: 100%;
+            padding: 2.5rem 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 100, 56, 0.08) 0%, rgba(0, 100, 56, 0.02) 100%);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .unit-modal-icon-band svg {
+            width: 6rem;
+            height: 6rem;
+            color: #006438;
+        }
+
+        .unit-modal-body {
+            padding: 1.75rem 2.5rem 2.5rem;
+        }
+
+        .unit-modal-headed {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 0.5rem;
+        }
+
+        .unit-modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .unit-modal-desc {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+
+        .unit-modal-resp-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .unit-modal-resp-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .unit-modal-resp-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            color: #374151;
+            font-size: 0.95rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            line-height: 1.5;
+        }
+
+        .unit-modal-resp-list li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #006438;
+            flex-shrink: 0;
+            margin-top: 0.45rem;
+        }
+
+        .unit-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            line-height: 1;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .unit-close-btn:hover {
+            background: #e5e7eb;
+        }
+
+        /* ── Media Tabs ─────────────────────────────────── */
+        .media-tabs-section {
+            position: relative;
+            z-index: 20;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .media-tabs-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .media-tabs-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.3rem;
+            background: #f3f4f6;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            scrollbar-width: none;
+        }
+
+        .media-tabs-header::-webkit-scrollbar {
+            display: none;
+        }
+
+        .media-tab-btn {
+            position: relative;
+            z-index: 2;
+            padding: 0.6rem 1.1rem;
+            border: none;
+            background: transparent;
+            font-family: 'Century Gothic Paneuropean', Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            white-space: nowrap;
+            border-radius: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .media-tab-btn:hover {
+            color: #006438;
+        }
+
+        .media-tab-btn.active {
+            color: #fff;
+        }
+
+        .media-tab-indicator {
+            position: absolute;
+            top: 0.3rem;
+            left: 0;
+            height: calc(100% - 0.6rem);
+            background: #006438;
+            border-radius: 0.5rem;
+            z-index: 1;
+            transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 2px 8px rgba(0, 100, 56, 0.25);
+        }
+
+        .media-tab-content-area {
+            margin-top: 1.5rem;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-tab-panel {
+            display: none;
+            padding: 1.5rem;
+            max-height: 75vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .media-tab-panel.active {
+            display: block;
+            animation: tabFadeIn 0.4s ease-out;
+        }
+
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .media-tab-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .media-tab-panel::-webkit-scrollbar-track {
+            background: rgba(0, 100, 56, 0.05);
+            border-radius: 3px;
+        }
+
+        .media-tab-panel::-webkit-scrollbar-thumb {
+            background: rgba(0, 100, 56, 0.25);
+            border-radius: 3px;
+        }
+
+        .media-tab-panel::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 100, 56, 0.4);
+        }
+
+        .media-news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .media-news-card {
+            background: #fff;
+            border-radius: 1.25rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .media-news-card:hover {
+            box-shadow: 0 8px 28px rgba(0, 100, 56, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .media-news-card-img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+
+        .media-news-card-body {
+            padding: 1rem 1.25rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .media-news-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        .media-news-card-meta {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .media-news-card-date {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .media-news-card-link {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #006438;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .media-news-card-link:hover {
+            background: #004d2b;
+        }
+
+        /* Policy Card Specific Styles */
+        .policy-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .policy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: var(--primary-green);
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        .policy-card-title {
+            font-family: 'Fjalla One', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #006438;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .policy-card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1.5rem;
+            background-color: #006438;
+            color: #ffffff;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .policy-card-link:hover {
+            background-color: #004d2b;
+            transform: translateY(-2px);
+        }
+
+        .policy-card-link svg {
+            margin-left: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+        }
+
+
+        .media-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .media-empty-state svg {
+            width: 4rem;
+            height: 4rem;
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+
+        .media-empty-state h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-empty-state p {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .media-tabs-header {
+                gap: 0.15rem;
+            }
+
+            .media-tab-btn {
+                font-size: 0.75rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .media-news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media-tab-panel {
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:12deg;width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:15%;left:-5%;animation-duration:15s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,0.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,0.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,0.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,0.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full"
+            style="font-family:'SuisseInt','Unbounded',sans-serif;font-size:min(20vw,16rem);color:#000000;letter-spacing:-0.05em;margin-top:10vw;text-shadow:0px 4px 50px rgba(255,255,255,0.8);">
+            Media
+        </h1>
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color:#006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a> Media
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index:10;">
+            <div class="absolute" style="top:29%;left:8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:13vw;min-width:100px;max-width:180px;aspect-ratio:4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Units 1">
+                </div>
+            </div>
+            <div class="absolute z-10" style="top:5%;left:35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:29vw;min-width:240px;max-width:450px;aspect-ratio:4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Units 2">
+                </div>
+            </div>
+            <div class="absolute" style="top:10%;right:2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:15vw;min-width:140px;max-width:240px;aspect-ratio:4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Units 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── Media Tabs Section ── -->
+    <section class="media-tabs-section">
+        <div class="media-tabs-wrap">
+            <!-- Tab Buttons -->
+            <div class="media-tabs-header" id="media-tabs-header" data-aos="fade-up" data-aos-delay="100">
+                <div class="media-tab-indicator" id="media-tab-indicator"></div>
+                <button class="media-tab-btn active" data-tab="news">News</button>
+                <button class="media-tab-btn" data-tab="policy">Policy Documents</button>
+                <button class="media-tab-btn" data-tab="agreements">Agreements</button>
+                <button class="media-tab-btn" data-tab="publications">Publications &amp; Report</button>
+                <button class="media-tab-btn" data-tab="press">Press Release</button>
+                <button class="media-tab-btn" data-tab="adverts">Adverts</button>
+                <button class="media-tab-btn" data-tab="gallery">Gallery</button>
+                <button class="media-tab-btn" data-tab="videos">Videos</button>
+            </div>
+            <!-- Tab Content -->
+            <div class="media-tab-content-area" data-aos="fade-up" data-aos-delay="200">
+                <!-- News Tab -->
+                <div class="media-tab-panel active" id="tab-news">
+                    <div class="media-news-grid">
+                        <div class="media-news-card">
+                            <img src="news/REA-X-NATIONAL-JUDICIAL-INSTITUTE/1.jpeg" class="media-news-card-img"
+                                alt="REA NJI">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA, NATIONAL JUDICIAL INSTITUTE EXPLORE
+                                    COLLABORATION ON SUSTAINABLE ENERGY SOLUTIONS</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>February 2026</div>
+                                    <a href="news/REA-X-NATIONAL-JUDICIAL-INSTITUTE/REA-X-NATIONAL-JUDICIAL-INSTITUTE.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-X-LOTUS-BANK/1.jpg" class="media-news-card-img" alt="REA Lotus Bank">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA PARTNERS WITH LOTUS BANK TO UNLOCK N100 BILLION
+                                    IN PROJECT FINANCING</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>February 2026</div>
+                                    <a href="news/REA-X-LOTUS-BANK/REA-X-LOTUS-BANK.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-X-ECOWAS/1.jpg" class="media-news-card-img" alt="REA ECOWAS">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA SIGNS MOU WITH ECOWAS TO ELECTRIFY 15 PUBLIC
+                                    INSTITUTIONS</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>February 2026</div>
+                                    <a href="news/REA-X-ECOWAS/REA-X-ECOWAS.html" class="media-news-card-link">Learn
+                                        More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-Delivers-100kWp-Mini-Grid-in-Damau-Village/1.jpeg"
+                                class="media-news-card-img" alt="Damau Mini-Grid">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA Delivers 100kWp Mini-Grid in Damau Village</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>January 2026</div>
+                                    <a href="news/REA-Delivers-100kWp-Mini-Grid-in-Damau-Village/REA-Delivers-100kWp-Mini-Grid.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="assets/REA GREEN DAVID.png" class="media-news-card-img"
+                                style="object-fit:contain;background:#f3f4f6;" alt="REA Mini-grids">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA deploys over 200 mini-grids in 2025, eyes 1,350
+                                    power projects</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>December 2025</div>
+                                    <a href="news/REA-deploys-over-200-mini-grids-in-2025.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-Huawei-Test-For-Inverters/1.JPG" class="media-news-card-img"
+                                alt="REA Huawei">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA, Huawei Conduct Nigeria's First Authoritative
+                                    AFCI Test for Inverters</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>December 2025</div>
+                                    <a href="news/REA-Huawei-Test-For-Inverters/rea-huawei.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-NBS-Sign-MoU.JPG" class="media-news-card-img" alt="REA NBS MoU">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA, NBS Sign MoU</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>December 2025</div>
+                                    <a href="news/REA-NBS-Sign-MoU.html" class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/REA-Astound-Power-Training/15.jpg" class="media-news-card-img"
+                                alt="REA Training">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">REA Kick Off Renewable Energy Training Programme, 100
+                                    Young Nigerians Enrolled</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2025</div>
+                                    <a href="news/REA-Astound-Power-Training/REA-Astound-Power-Training.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/infracorp-rea-and-solargebv-agreement/1.jpg" class="media-news-card-img"
+                                alt="Infracorp REA">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">INFRACORP, REA, AND SOLARGE BV FORM SOLARGE NIGERIA
+                                    LTD TO BOOST LOCAL SOLAR PV PRODUCTION</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2024</div>
+                                    <a href="news/infracorp-rea-and-solargebv-agreement/infracorp-rea-and-solargebv-agreement.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="assets/refinvitation.png" class="media-news-card-img" alt="REF Invitation">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">INVITATION FOR PRE-QUALIFICATION FOR CLEANTECH
+                                    ENTERPRISES UNDER THE REA INCUBATION HUB</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>December 2025</div>
+                                    <a href="news/invitation-for-pre-qualification.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/e-news/oct2025/card.jpg" class="media-news-card-img"
+                                alt="October Newsletter">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">October Newsletter</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>November 2025</div>
+                                    <a href="news/e-news/oct2025/oct2025.html" class="media-news-card-link">Learn
+                                        More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/NREIF/communique.png" class="media-news-card-img" alt="NREIF Communique">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">NREIF Communiqué</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>October 2025</div>
+                                    <a href="news/NREIF/nreif-communique.html" class="media-news-card-link">Learn
+                                        More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/NREIF/1.jpg" class="media-news-card-img" alt="NREIF 2025">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">NREIF 2025</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>October 2025</div>
+                                    <a href="news/NREIF/nreif.html" class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/e-news/sept2025/card.jpg" class="media-news-card-img"
+                                alt="September Newsletter">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">September Newsletter</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>October 2025</div>
+                                    <a href="news/e-news/sept2025/sept2025.html" class="media-news-card-link">Learn
+                                        More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/kebbi-roundtable/kebbi-roundtable.jpg" class="media-news-card-img"
+                                alt="Kebbi Roundtable">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">Kebbi State Strategic Roundtable</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2025</div>
+                                    <a href="news/kebbi-roundtable/kebbi-roundtable.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/e-news/card image.png" class="media-news-card-img" alt="August Newsletter">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">August Newsletter</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2025</div>
+                                    <a href="news/e-news/aug2025.html" class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/nreif2025/Exhibition Design.jpg" class="media-news-card-img"
+                                alt="NREIF2025 Exhibition">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">Book an Exhibition Booth at #NREIF2025!</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2025</div>
+                                    <a href="news/nreif2025/nreif2025.html" class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/akwa-ibom-roundtable/Arise logo.png" class="media-news-card-img"
+                                alt="Akwa Ibom Roundtable">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">THE RURAL ELECTRIFICATION AGENCY – AKWA IBOM STATE
+                                    STRATEGIC ROUNDTABLE</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2024</div>
+                                    <a href="news/akwa-ibom-roundtable/akwa-ibom-roundtable.html"
+                                        class="media-news-card-link">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="media-news-card">
+                            <img src="news/ted2025/kted.png" class="media-news-card-img" alt="TED 2025">
+                            <div class="media-news-card-body">
+                                <div class="media-news-card-title">TED 2025 Update</div>
+                                <div class="media-news-card-meta">
+                                    <div class="media-news-card-date"><svg width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                                            <path d="M16 2v4M8 2v4M3 10h18" />
+                                        </svg>September 2024</div>
+                                    <a href="news/ted2025/ted2025-update.html" class="media-news-card-link">Learn
+                                        More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Policy Documents -->
+                <div class="media-tab-panel" id="tab-policy">
+                  <div class="media-news-grid">  
+                        <div class="policy-card">
+                                <h3 class="policy-card-title">Electricity Act 2023</h3>
+                                <a href="/Electricity-Act-2023.pdf" class="policy-card-link" target="_blank">
+                                    Read
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75v-3.375m-1.5-1.5l.042-.045m0 0l5.414-5.414a2.25 2.25 0 000-3.182L19.5 5.251m-2.625 7.125l-4.5 4.5m-2.25-1.5l-4.5 4.5" />
+                                    </svg>
+                                </a>
+                        </div>
+                        <div class="policy-card">
+                                <h3 class="policy-card-title">RESIP</h3>
+                                <a href="/RESIP.pdf" class="policy-card-link" target="_blank">
+                                    Read
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75v-3.375m-1.5-1.5l.042-.045m0 0l5.414-5.414a2.25 2.25 0 000-3.182L19.5 5.251m-2.625 7.125l-4.5 4.5m-2.25-1.5l-4.5 4.5" />
+                                    </svg>
+                                </a>
+                        </div>
+                            <div class="policy-card">
+                                <h3 class="policy-card-title">National Energy Policy Nigeria</h3>
+                                <a href="/National_Energy_Policy_Nigeria.pdf" class="policy-card-link" target="_blank">
+                                    Read
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75v-3.375m-1.5-1.5l.042-.045m0 0l5.414-5.414a2.25 2.25 0 000-3.182L19.5 5.251m-2.625 7.125l-4.5 4.5m-2.25-1.5l-4.5 4.5" />
+                                    </svg>
+                                </a>
+                        </div>
+                        <div class="policy-card">
+                                <h3 class="policy-card-title">NERC Mini-Grid Regulation</h3>
+                                <a href="/NERC-Mini-Grid-Regulation.pdf" class="policy-card-link" target="_blank">
+                                    Read
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75v-3.375m-1.5-1.5l.042-.045m0 0l5.414-5.414a2.25 2.25 0 000-3.182L19.5 5.251m-2.625 7.125l-4.5 4.5m-2.25-1.5l-4.5 4.5" />
+                                    </svg>
+                                </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-agreements">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.25a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m0 0a1.125 1.125 0 011.125-1.125h3.5" />
+                        </svg>
+                        <h3>Agreements</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-publications">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                        <h3>Publications &amp; Report</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-press">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5" />
+                        </svg>
+                        <h3>Press Release</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-adverts">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38a.75.75 0 01-1.021-.27l-.355-.615a18.685 18.685 0 01-1.553-3.406m2.974-6.363a18.773 18.773 0 00-2.974-6.363m2.974 6.363a18.58 18.58 0 010 3.093M12 3.75h2.25A2.25 2.25 0 0116.5 6v.75m0 0h3.375c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125H16.5V6.75z" />
+                        </svg>
+                        <h3>Adverts</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-gallery">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                        <h3>Gallery</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+                <div class="media-tab-panel" id="tab-videos">
+                    <div class="media-empty-state"><svg fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path
+                                d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
+                        </svg>
+                        <h3>Videos</h3>
+                        <p>Content coming soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: false });</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Parallax
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Word-by-word blur-fade scroll reveal
+            const introEl = document.getElementById('unit-intro-text');
+            if (introEl) {
+                const words = introEl.textContent.trim().split(/\s+/);
+                introEl.innerHTML = '';
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    introEl.appendChild(span);
+                    introEl.appendChild(document.createTextNode(' '));
+                });
+                function calcDelays() {
+                    let curY = -1, lineIdx = -1;
+                    introEl.querySelectorAll('span.scroll-text-effect').forEach(sp => {
+                        if (sp.offsetTop > curY + 5) { lineIdx++; curY = sp.offsetTop; }
+                        sp.style.transitionDelay = `${lineIdx * 0.15}s`;
+                    });
+                }
+                setTimeout(calcDelays, 150);
+                window.addEventListener('resize', calcDelays);
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                        else entry.target.classList.remove('is-visible');
+                    });
+                }, { threshold: 0.2 });
+                obs.observe(introEl);
+            }
+            // ── Media Tabs ──
+            const tabHeader = document.getElementById('media-tabs-header');
+            const indicator = document.getElementById('media-tab-indicator');
+            const tabBtns = document.querySelectorAll('.media-tab-btn');
+            const tabPanels = document.querySelectorAll('.media-tab-panel');
+
+            function moveIndicator(btn) {
+                if (!indicator || !btn) return;
+                indicator.style.left = btn.offsetLeft + 'px';
+                indicator.style.width = btn.offsetWidth + 'px';
+            }
+
+            // Function to activate a specific tab
+            function activateTab(tabToActivate) {
+                // Update active button
+                tabBtns.forEach(b => b.classList.remove('active'));
+                const targetButton = document.querySelector(`.media-tab-btn[data-tab="${tabToActivate}"]`);
+                if (targetButton) {
+                    targetButton.classList.add('active');
+                    moveIndicator(targetButton); // Move indicator to the newly active button
+                    targetButton.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+
+                // Switch panels
+                tabPanels.forEach(p => p.classList.remove('active'));
+                const targetPanel = document.getElementById('tab-' + tabToActivate);
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                    // Scroll to the content within the panel if a specific hash is present
+                    // This will be handled by `handleHashChange` if an ID exists inside the panel
+                }
+            }
+
+
+            // Handle tab clicks
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    // Update URL hash without causing a full page reload
+                    history.pushState(null, '', `#${tabId}`);
+                    activateTab(tabId);
+                });
+            });
+
+            // Handle hash changes (for direct links and browser back/forward)
+            function handleHashChange() {
+                const hash = window.location.hash.substring(1); // Remove '#'
+                if (hash) {
+                    // Check if the hash corresponds to a valid tab
+                    const validTabs = Array.from(tabBtns).map(btn => btn.getAttribute('data-tab'));
+                    if (validTabs.includes(hash)) {
+                        activateTab(hash);
+                    } else {
+                        // If hash is not a tab, ensure a default tab is active (e.g., 'news')
+                        // and then try to scroll to the element within that tab if it exists.
+                        activateTab('news'); // Activate default tab
+                        const targetElement = document.getElementById(hash);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                } else {
+                    // No hash, activate default tab
+                    activateTab('news');
+                }
+            }
+
+            // Initial call to set active tab based on URL hash or default
+            handleHashChange();
+
+            // Listen for hash changes (e.g., from header.js links or browser back/forward)
+            window.addEventListener('hashchange', handleHashChange);
+
+            // Reposition indicator on resize
+            window.addEventListener('resize', () => {
+                const current = document.querySelector('.media-tab-btn.active');
+                if (current) moveIndicator(current);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

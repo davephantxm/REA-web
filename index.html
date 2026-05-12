@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Electrification Agency (REA)</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-link {
+            transition: transform 0.3s ease;
+        }
+
+        .footer-link:hover {
+            transform: translateX(8px);
+        }
+
+        .phases-bg {
+            background-image: url('assets/grid background.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .countup {
+            font-family: 'Matangi', sans-serif;
+        }
+
+        /* Hide horizontal scrollbar for all browsers */
+        .max-w-6xl.mx-auto.overflow-x-auto {
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE 10+ */
+        }
+
+        .max-w-6xl.mx-auto.overflow-x-auto::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari/Webkit */
+        }
+
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes border-spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .animate-spin-slow {
+            animation: border-spin 3s linear infinite;
+        }
+        
+        .bg-rotate-gradient {
+            background: conic-gradient(from 90deg at 50% 50%, #d1d5db 0%, #006438 50%, #d1d5db 100%);
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+        /* Fade edges for marquee */
+        .mask-edges {
+            -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+            mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+        }
+
+        /* Ambient Geometric Pills Animation */
+        @keyframes float-pill {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* FAQ Accordion Styles */
+        .faq-item {
+            background: white;
+        }
+
+        .faq-toggle {
+            text-align: left;
+        }
+
+        .faq-toggle.active + .faq-content {
+            max-height: 500px;
+        }
+
+        .faq-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .faq-toggle.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-content {
+            background: white;
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill" style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s; animation-delay: 0s;"></div>
+        <div class="elegant-pill" style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;"></div>
+        <div class="elegant-pill" style="rotate: -8deg; width: 300px; height: 80px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); bottom: 10%; left: 10%; animation-duration: 20s; animation-delay: -5s;"></div>
+        <div class="elegant-pill" style="rotate: 20deg; width: 350px; height: 90px; background: linear-gradient(135deg, rgba(0,100,56,0.12), transparent); top: 25%; right: 15%; animation-duration: 14s; animation-delay: -3s;"></div>
+        <div class="elegant-pill" style="rotate: -25deg; width: 250px; height: 60px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 5%; left: 35%; animation-duration: 16s; animation-delay: -7s;"></div>
+        <div class="elegant-pill" style="rotate: 35deg; width: 450px; height: 110px; background: linear-gradient(135deg, rgba(0,100,56,0.06), transparent); top: 50%; left: -10%; animation-duration: 19s; animation-delay: -1s;"></div>
+        <div class="elegant-pill" style="rotate: -10deg; width: 400px; height: 100px; background: linear-gradient(135deg, rgba(0,100,56,0.07), transparent); bottom: 20%; right: 30%; animation-duration: 17s; animation-delay: -4s;"></div>
+        <div class="elegant-pill" style="rotate: 45deg; width: 200px; height: 50px; background: linear-gradient(135deg, rgba(0,100,56,0.15), transparent); top: 40%; right: 5%; animation-duration: 12s; animation-delay: -6s;"></div>
+        
+        <!-- Bottom Fade to blend securely -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section (Single Image) -->
+        <section class="relative h-screen overflow-hidden px-0.5 py-0.5">
+            <div class="relative h-full rounded-3xl overflow-hidden border-2 border-white/20" style="background: #000;">
+                <!-- Single Hero Image -->
+                <div class="absolute inset-0">
+                    <img src="assets/Hero image.JPG" alt="REA EEP Hero Image" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black opacity-50"></div>
+                </div>
+
+                <!-- Overlay Content -->
+                <div class="relative container mx-auto px-4 h-full flex items-center z-10">
+                    <div class="max-w-3xl text-white">
+                        <h1 class="parallax-text relative z-30 font-medium leading-none text-left w-full shadow-text"
+                            style="font-family:'SuisseInt','Unbounded',sans-serif;font-size:min(8vw,6rem);color:#fff;letter-spacing:-0.05em;margin-top:0vw;text-shadow:0px 4px 50px rgba(255,255,255,.8);">RURAL <br> ELECTRIFICATION AGENCY (REA)
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About REA Section -->
+        <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-12" data-aos="fade-up">
+            <div class="h-[80vh] flex flex-col justify-center items-center text-center mb-16">
+                <div class="mb-8">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">About REA</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-primary-green mx-auto mb-4"></div>
+                </div>
+
+                <!-- Learn about REA Section -->
+                <p id="about-rea-text"
+                    class="xl:text-4xl lg:text-3xl text-2xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-snug relative">
+                    The Rural Electrification Agency (REA) is the Implementing Agency of the Federal Government of
+                    Nigeria (FGN) under the Federal Ministry of Power tasked with the electrification of unserved and
+                    underserved communities to catalyze economic growth and improve quality of life for Nigerians. The
+                    Agency was established under section 127 of the Electricity Act 2023.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto pb-4">
+                <!-- Vision Card matched exactly to snippet -->
+                <div class="spotlight-container relative group overflow-hidden rounded-2xl bg-white shadow-md border-2 border-gray-100 transition-shadow hover:shadow-lg"
+                    data-aos="fade-up" data-aos-delay="100">
+                    
+                    <!-- Interactive Inner Border Overlay using CSS Mask -->
+                    <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                        style="
+                            background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%);
+                            padding: 2px;
+                            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                            -webkit-mask-composite: xor;
+                            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                            mask-composite: exclude;
+                        ">
+                    </div>
+                    
+                    <div class="relative z-10 w-full h-full text-center sm:px-8 px-4 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover mx-auto flex flex-col items-center">
+                        <svg class="w-16 h-16 mx-auto mb-5 text-primary-green" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                        <h1 class="text-4xl pt-5 font-semibold capitalize tracking-tight text-gray-900 mb-4">
+                            Vision
+                        </h1>
+                        <p class="pt-2 lg:text-2xl text-2xl capitalize text-gray-600 leading-relaxed">
+                            Nigeria achieving universal access to affordable and sustainable electricity, 
+                            thus improving the quality of life and economic opportunities for unserved 
+                            and underserved communities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mission Card matched exactly to snippet -->
+                <div class="spotlight-container relative group overflow-hidden rounded-2xl bg-white shadow-md border-2 border-gray-100 transition-shadow hover:shadow-lg"
+                    data-aos="fade-up" data-aos-delay="200">
+                    
+                    <!-- Interactive Inner Border Overlay using CSS Mask -->
+                    <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                        style="
+                            background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%);
+                            padding: 2px;
+                            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                            -webkit-mask-composite: xor;
+                            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                            mask-composite: exclude;
+                        ">
+                    </div>
+                    
+                    <div class="relative z-10 w-full h-full text-center sm:px-8 px-4 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover mx-auto flex flex-col items-center">
+                        <svg class="w-16 h-16 mx-auto mb-5 text-primary-green" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09l2.846.813-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                        </svg>
+                        <h1 class="text-4xl pt-5 font-semibold capitalize tracking-tight text-gray-900 mb-4">
+                            Mission
+                        </h1>
+                        <p class="pt-2 lg:text-2xl text-2xl capitalize text-gray-600 leading-relaxed">
+                            To provide access to reliable electric power supply for rural dwellers irrespective of where they live and what they do, 
+                            in a way that would allow for reasonable return on investment through an appropriate tariff that is economically responsive 
+                            and supportive of the average rural customer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn More Button (Interactive Gradient Border) -->
+            <div class="text-center mt-12 w-full flex justify-center pb-8" data-aos="fade-up" data-aos-delay="300">
+                <a href="aboutus.html" class="relative inline-flex overflow-hidden rounded-full group transition-transform focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2" style="padding: 2px; height: 3.5rem;">
+                    <!-- Rotating backdrop -->
+                    <span class="absolute block bg-rotate-gradient animate-spin-slow" style="width: 200%; height: 200%; top: -50%; left: -50%;"></span>
+                    
+                    <!-- Inner button -->
+                    <span class="relative z-10 inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-white px-10 text-lg font-bold text-primary-green transition-all group-hover:bg-green-50 shadow-sm">
+                        Learn More
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- News/Updates Section -->
+        <section class="relative overflow-hidden bg-transparent" data-aos="fade-up">
+            <div class="relative container mx-auto px-4 py-20" data-aos="fade-up">
+                <!-- Section Header -->
+                <div class="text-center mb-6">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">News</h2>
+                    <div class="w-24 h-1 bg-gray-800 mx-auto"></div>
+                </div>
+
+                <!-- News Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <!-- News Card 1 -->
+                    <div class="relative bg-white rounded-3xl shadow-md w-full h-full max-w-sm mx-auto p-3 flex flex-col gap-4 font-['Century Gothic',_CenturyGothic,_AppleGothic,_sans-serif]"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative w-full h-48 overflow-hidden rounded-2xl">
+                            <img src="news/REA-X-NATIONAL-JUDICIAL-INSTITUTE/1.jpeg"
+                                class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                        <div class="flex flex-col gap-4 flex-1">
+                            <div class="text-xl font-bold text-gray-800">REA, NATIONAL JUDICIAL INSTITUTE EXPLORE
+                                COLLABORATION ON SUSTAINABLE ENERGY SOLUTIONS
+                            </div>
+                            <div class="flex justify-between items-center mt-auto">
+                                <div class="text-sm text-gray-500 flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <path d="M16 2v4M8 2v4M3 10h18" />
+                                    </svg>
+                                    March 2026
+                                </div>
+                                <a href="news/REA-X-NATIONAL-JUDICIAL-INSTITUTE/REA-X-NATIONAL-JUDICIAL-INSTITUTE.html"
+                                    class="bg-primary-green text-white px-4 py-2 rounded-full text-sm hover:bg-green-700 transition-colors">Learn
+                                    More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- News Card 2 -->
+                    <div class="relative bg-white rounded-3xl shadow-md w-full h-full max-w-sm mx-auto p-3 flex flex-col gap-4 font-['Century Gothic',_CenturyGothic,_AppleGothic,_sans-serif]"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative w-full h-48 overflow-hidden rounded-2xl">
+                            <img src="news/REA-X-LOTUS-BANK/1.jpg" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                        <div class="flex flex-col gap-4 flex-1">
+                            <div class="text-xl font-bold text-gray-800">REA PARTNERS WITH LOTUS BANK TO UNLOCK N100
+                                BILLION IN PROJECT FINANCING; SET TO ACCELERATE RENEWABLE ENERGY ACCESS THROUGH DARES
+                                PROGRAM
+                            </div>
+                            <div class="flex justify-between items-center mt-auto">
+                                <div class="text-sm text-gray-500 flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <path d="M16 2v4M8 2v4M3 10h18" />
+                                    </svg>
+                                    Februsry 2026
+                                </div>
+                                <a href="news/news/REA-X-LOTUS-BANK/REA-X-LOTUS-BANK.html"
+                                    class="bg-primary-green text-white px-4 py-2 rounded-full text-sm hover:bg-green-700 transition-colors">Learn
+                                    More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- News Card 3 -->
+                    <div class="relative bg-white rounded-3xl shadow-md w-full h-full max-w-sm mx-auto p-3 flex flex-col gap-4 font-['Century Gothic',_CenturyGothic,_AppleGothic,_sans-serif]"
+                        data-aos="fade-up">
+                        <div class="relative w-full h-48 overflow-hidden rounded-2xl">
+                            <img src="news/REA-X-ECOWAS/1.jpg" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                        <div class="flex flex-col gap-4 flex-1">
+                            <div class="text-xl font-bold text-gray-800">REA SIGNS MOU WITH ECOWAS TO ELECTRIFY 15
+                                PUBLIC INSTITUTIONS; PARTNERS NIGER STATE GOVERNMENT FOR PROJECT IMPLEMENTATION
+                                1,350 power projects</div>
+                            <div class="flex justify-between items-center mt-auto">
+                                <div class="text-sm text-gray-500 flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <path d="M16 2v4M8 2v4M3 10h18" />
+                                    </svg>
+                                    February 2025
+                                </div>
+                                <a href="news/REA-X-ECOWAS/REA-X-ECOWAS.html"
+                                    class="bg-primary-green text-white px-4 py-2 rounded-full text-sm hover:bg-green-700 transition-colors">Learn
+                                    More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View More Button -->
+                <div class="text-center mt-12 w-full flex justify-center pb-8" data-aos="fade-up" data-aos-delay="100">
+                    <a href="news.html" class="relative inline-flex overflow-hidden rounded-full group transition-transform focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2" style="padding: 2px; height: 3.5rem;">
+                        <!-- Rotating backdrop -->
+                        <span class="absolute block bg-rotate-gradient animate-spin-slow" style="width: 200%; height: 200%; top: -50%; left: -50%;"></span>
+                        
+                        <!-- Inner button -->
+                        <span class="relative z-10 inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-white px-10 text-lg font-bold text-primary-green transition-all group-hover:bg-green-50 shadow-sm">
+                            View More News
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-transparent" data-aos="fade-up">
+            <div class="container mx-auto px-4">
+                <!-- Section Header -->
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">FAQ</h2>
+                    <div class="w-24 h-1 bg-gray-800 mx-auto"></div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="max-w-4xl mx-auto">
+                    <div id="faq-accordion" class="border border-gray-300 rounded-2xl overflow-hidden bg-white shadow-lg">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item border-b border-gray-200 last:border-b-0">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 md:p-8 hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                                <span class="text-left font-semibold text-gray-900 text-base md:text-lg lg:text-xl">What is the Rural Electrification Agency (REA)?</span>
+                                <span class="faq-icon text-primary-green ml-4 flex-shrink-0 transition-transform">
+                                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+                                <p class="text-gray-700 text-base md:text-lg px-6 md:px-8 pb-6 md:pb-8">
+                                    REA is a Federal Government agency responsible for expanding access to electricity in unserved and underserved communities across Nigeria through sustainable and renewable energy solutions.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item border-b border-gray-200 last:border-b-0">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 md:p-8 hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                                <span class="text-left font-semibold text-gray-900 text-base md:text-lg lg:text-xl">What does REA do?</span>
+                                <span class="faq-icon text-primary-green ml-4 flex-shrink-0 transition-transform">
+                                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+                                <p class="text-gray-700 text-base md:text-lg px-6 md:px-8 pb-6 md:pb-8">
+                                    REA develops and implements electrification projects, supports private sector participation, and manages programs aimed at increasing electricity access across the country.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item border-b border-gray-200 last:border-b-0">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 md:p-8 hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                                <span class="text-left font-semibold text-gray-900 text-base md:text-lg lg:text-xl">Under which ministry does REA operate?</span>
+                                <span class="faq-icon text-primary-green ml-4 flex-shrink-0 transition-transform">
+                                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+                                <p class="text-gray-700 text-base md:text-lg px-6 md:px-8 pb-6 md:pb-8">
+                                    REA operates under the Federal Ministry of Power.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="faq-item border-b border-gray-200 last:border-b-0">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 md:p-8 hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                                <span class="text-left font-semibold text-gray-900 text-base md:text-lg lg:text-xl">What law established REA?</span>
+                                <span class="faq-icon text-primary-green ml-4 flex-shrink-0 transition-transform">
+                                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+                                <p class="text-gray-700 text-base md:text-lg px-6 md:px-8 pb-6 md:pb-8">
+                                    REA was first established under the Electric Power Sector Reform Act (EPSRA) 2005 to promote and support rural electrification in Nigeria. Subsequently, the new Electricity Act, 2023 further backed the existence of REA.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 5 -->
+                        <div class="faq-item border-b border-gray-200 last:border-b-0">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 md:p-8 hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                                <span class="text-left font-semibold text-gray-900 text-base md:text-lg lg:text-xl">What programs are implemented by REA?</span>
+                                <span class="faq-icon text-primary-green ml-4 flex-shrink-0 transition-transform">
+                                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+                                <div class="text-gray-700 text-base md:text-lg px-6 md:px-8 pb-6 md:pb-8">
+                                    <p class="mb-3">REA implements several programmes including:</p>
+                                    <ul class="list-disc list-inside space-y-2">
+                                        <li>Capital Projects</li>
+                                        <li>Nigeria Electrification Programme (NEP)</li>
+                                        <li>Rural Electrification Fund (REF)</li>
+                                        <li>Energizing Education Programme (EEP)</li>
+                                        <li>Energizing Economies Initiative (EEI)</li>
+                                        <li>Energizing Agriculture Programme (EAP)</li>
+                                        <li>Solar Power Naija</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View More Button -->
+                <div class="text-center mt-12 w-full flex justify-center pb-8" data-aos="fade-up" data-aos-delay="100">
+                    <a href="#" class="relative inline-flex overflow-hidden rounded-full group transition-transform focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2" style="padding: 2px; height: 3.5rem;">
+                        <!-- Rotating backdrop -->
+                        <span class="absolute block bg-rotate-gradient animate-spin-slow" style="width: 200%; height: 200%; top: -50%; left: -50%;"></span>
+                        
+                        <!-- Inner button -->
+                        <span class="relative z-10 inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-white px-10 text-lg font-bold text-primary-green transition-all group-hover:bg-green-50 shadow-sm">
+                            More FAQs
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section class="py-20 bg-transparent" data-aos="fade-up">
+            <div class="container mx-auto px-4">
+                <!-- Section Header -->
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">Implementing Partners</h2>
+                    <div class="w-24 h-1 bg-gray-800 mx-auto"></div>
+                </div>
+                <!-- Horizontal Infinite Marquee Carousel -->
+                <div class="max-w-6xl mx-auto overflow-hidden marquee-wrapper mask-edges flex w-full">
+                    <!-- Partner Track 1 -->
+                    <div class="flex gap-6 md:gap-8 items-center py-4 pr-6 md:pr-8 min-w-max animate-marquee">
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMpower_Logo.png" alt="Federal Ministry of Power" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMeducation_Logo.png" alt="Federal Ministry of Education" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMenvironment_Logo.png" alt="Federal Ministry of Environment" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NUC_Logo.png" alt="National Universities Commission" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/REA_Logo.png" alt="Rural Electrification Agency" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NERC_logo.png" alt="NERC" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NEMSA.png" alt="NEMSA" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/WB_Logo.png" alt="World Bank" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/AFDB_logo.png" alt="African Development Bank" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                    </div>
+                    <!-- Partner Track 2 (Duplicate for infinite seamless loop) -->
+                    <div class="flex gap-6 md:gap-8 items-center py-4 pr-6 md:pr-8 min-w-max animate-marquee" aria-hidden="true">
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMpower_Logo.png" alt="Federal Ministry of Power" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMeducation_Logo.png" alt="Federal Ministry of Education" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/FMenvironment_Logo.png" alt="Federal Ministry of Environment" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NUC_Logo.png" alt="National Universities Commission" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/REA_Logo.png" alt="Rural Electrification Agency" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NERC_logo.png" alt="NERC" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/NEMSA.png" alt="NEMSA" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/WB_Logo.png" alt="World Bank" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                        <div class="bg-white rounded-full border border-gray-200 shadow-sm flex items-center justify-center h-16 w-40 shrink-0">
+                            <img src="assets/AFDB_logo.png" alt="African Development Bank" class="max-w-[6rem] max-h-12 object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // FAQ Accordion Toggle Function
+        function toggleFAQ(button) {
+            const isActive = button.classList.contains('active');
+            
+            // Close all other items
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                if (btn !== button && btn.classList.contains('active')) {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Toggle current item
+            if (isActive) {
+                button.classList.remove('active');
+            } else {
+                button.classList.add('active');
+            }
+        }
+
+        AOS.init({
+            duration: 800, // Animation duration
+            once: false // Whether animation should happen only once - while scrolling down
+        });
+
+        // Load components when the page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            loadHeader();
+            loadStickyFooter();
+
+            // Line-by-Line Scroll Text Animation Logic
+            const targetElement = document.getElementById('about-rea-text');
+            if (targetElement) {
+                // 1. Wrap each word in a span for line-tracking
+                const text = targetElement.textContent.trim();
+                const words = text.split(/\s+/);
+                targetElement.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    targetElement.appendChild(span);
+                    targetElement.appendChild(document.createTextNode(' '));
+                });
+
+                // 2. Measure offsetTop to group words by lines and set delays
+                function calculateLineDelays() {
+                    let currentLineY = -1;
+                    let lineIndex = -1;
+                    const spans = targetElement.querySelectorAll('span.scroll-text-effect');
+                    spans.forEach(span => {
+                        // 5px tolerance for layout fluctuations
+                        if (span.offsetTop > currentLineY + 5) {
+                            lineIndex++;
+                            currentLineY = span.offsetTop;
+                        }
+                        span.style.transitionDelay = `${lineIndex * 0.15}s`;
+                    });
+                }
+
+                // Wait for layout rendering, then calculate
+                setTimeout(calculateLineDelays, 150);
+                window.addEventListener('resize', calculateLineDelays);
+
+                // 3. Trigger via Intersection Observer //
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                observer.observe(targetElement);
+            }
+
+            // Spotlight proximity hover logic mimicking Aceternity Spotlight
+            document.querySelectorAll('.spotlight-container').forEach(container => {
+                container.addEventListener('mousemove', e => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    container.style.setProperty('--mouse-x', `${x}px`);
+                    container.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

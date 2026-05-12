@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Essential Animation Keyframes (imported from index.html) */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Ambient Geometric Pills Animation */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* =============================================
+           REGISTRATION MODAL STYLES
+           ============================================= */
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #rea-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 16px;
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+
+        #rea-modal-overlay.open {
+            display: flex;
+        }
+
+        #rea-modal {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 740px;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06);
+            animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modal Header */
+        #rea-modal .modal-hdr {
+            padding: 22px 28px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        #rea-modal .modal-hdr-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #rea-modal .modal-logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #006438;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .modal-hdr h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #rea-modal .modal-hdr p {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 1px;
+        }
+
+        #rea-modal .modal-close {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #6b7280;
+            font-size: 16px;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .modal-close:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+
+        /* Progress Steps */
+        #rea-modal .progress-track {
+            padding: 18px 28px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+            background: #fafaf9;
+        }
+
+        #rea-modal .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        #rea-modal .prog-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        #rea-modal .prog-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            width: 100%;
+            height: 1.5px;
+            background: #e5e7eb;
+            z-index: 0;
+            transition: background 0.3s ease;
+        }
+
+        #rea-modal .prog-step.done:not(:last-child)::after {
+            background: #006438;
+        }
+
+        #rea-modal .prog-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: 1.5px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #9ca3af;
+            z-index: 1;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        #rea-modal .prog-step.active .prog-num {
+            background: #006438;
+            border-color: #006438;
+            color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(0, 100, 56, 0.15);
+        }
+
+        #rea-modal .prog-step.done .prog-num {
+            background: #006438;
+            border-color: #006438;
+            color: #ffffff;
+        }
+
+        #rea-modal .prog-label {
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 5px;
+            font-weight: 500;
+            text-align: center;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        #rea-modal .prog-step.active .prog-label {
+            color: #006438;
+        }
+
+        #rea-modal .prog-step.done .prog-label {
+            color: #374151;
+        }
+
+        /* Modal Body */
+        #rea-modal .modal-body {
+            padding: 28px;
+            height: 400px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 2px;
+        }
+
+        /* Section Title */
+        #rea-modal .sec-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #rea-modal .sec-title-badge {
+            background: #006438;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            font-family: sans-serif;
+        }
+
+        /* Field Grid */
+        #rea-modal .fg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 18px;
+        }
+
+        #rea-modal .fg.one-col {
+            grid-template-columns: 1fr;
+        }
+
+        #rea-modal .fg .span2 {
+            grid-column: span 2;
+        }
+
+        #rea-modal .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        #rea-modal label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #374151;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        #rea-modal label .req {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        #rea-modal label .opt {
+            color: #9ca3af;
+            font-weight: 400;
+            font-size: 11px;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-left: 4px;
+        }
+
+        #rea-modal input[type="text"],
+        #rea-modal input[type="email"],
+        #rea-modal input[type="tel"],
+        #rea-modal input[type="url"],
+        #rea-modal input[type="number"],
+        #rea-modal input[type="date"],
+        #rea-modal select,
+        #rea-modal textarea {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #111827;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        #rea-modal input[type="text"]:focus,
+        #rea-modal input[type="email"]:focus,
+        #rea-modal input[type="tel"]:focus,
+        #rea-modal input[type="url"]:focus,
+        #rea-modal input[type="number"]:focus,
+        #rea-modal input[type="date"]:focus,
+        #rea-modal select:focus,
+        #rea-modal textarea:focus {
+            border-color: #006438;
+            box-shadow: 0 0 0 3px rgba(0, 100, 56, 0.12);
+        }
+
+        #rea-modal input.invalid,
+        #rea-modal select.invalid,
+        #rea-modal textarea.invalid {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        #rea-modal textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.6;
+        }
+
+        #rea-modal select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        /* File Upload */
+        #rea-modal .file-upload-wrap {
+            position: relative;
+        }
+
+        #rea-modal input[type="file"] {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 13px;
+            font-family: inherit;
+            border: 1.5px dashed #d1d5db;
+            border-radius: 10px;
+            background: #fafaf9;
+            color: #374151;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        #rea-modal input[type="file"]:hover {
+            border-color: #006438;
+            background: #f0faf4;
+        }
+
+        #rea-modal input[type="file"]:focus {
+            border-color: #006438;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 100, 56, 0.12);
+        }
+
+        #rea-modal .field-hint {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+
+        #rea-modal .field-error {
+            font-size: 11px;
+            color: #dc2626;
+            margin-top: 2px;
+            display: none;
+        }
+
+        /* Multi-checkbox */
+        #rea-modal .multi-checks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        #rea-modal .check-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        #rea-modal .check-item:hover {
+            border-color: #006438;
+            background: #f0faf4;
+        }
+
+        #rea-modal .check-item input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #006438;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .check-item span {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        /* Declaration checkbox */
+        #rea-modal .decl-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fdf9;
+            border: 1.5px solid #d1fae5;
+            border-radius: 12px;
+        }
+
+        #rea-modal .decl-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #006438;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        #rea-modal .decl-row label {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        /* Divider */
+        #rea-modal .sec-divider {
+            border: none;
+            border-top: 1px solid #f3f4f6;
+            margin: 20px 0;
+        }
+
+        /* Section panel */
+        #rea-modal .sec-panel {
+            display: none;
+        }
+
+        #rea-modal .sec-panel.active {
+            display: block;
+        }
+
+        /* Review Panel */
+        #rea-modal .review-group {
+            margin-bottom: 20px;
+        }
+
+        #rea-modal .review-group-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #006438;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        #rea-modal .review-row {
+            display: flex;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #f9fafb;
+            font-size: 13px;
+        }
+
+        #rea-modal .review-label {
+            min-width: 170px;
+            color: #9ca3af;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .review-val {
+            color: #111827;
+            word-break: break-word;
+        }
+
+        #rea-modal .review-empty {
+            color: #d1d5db;
+            font-style: italic;
+        }
+
+        /* Success */
+        #rea-modal .success-wrap {
+            text-align: center;
+            padding: 48px 28px;
+        }
+
+        #rea-modal .success-circle {
+            width: 72px;
+            height: 72px;
+            background: #006438;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 0 12px rgba(0, 100, 56, 0.1);
+        }
+
+        #rea-modal .success-circle svg {
+            width: 32px;
+            height: 32px;
+            stroke: #ffffff;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        #rea-modal .success-wrap h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        #rea-modal .success-wrap p {
+            font-size: 14px;
+            color: #6b7280;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        #rea-modal .success-ref {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0faf4;
+            border: 1px solid #d1fae5;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #006438;
+            font-weight: 600;
+        }
+
+        /* Modal Footer */
+        #rea-modal .modal-ftr {
+            padding: 16px 28px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            background: #fafaf9;
+        }
+
+        #rea-modal .step-info {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        #rea-modal .step-info strong {
+            color: #374151;
+        }
+
+        #rea-modal .ftr-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #rea-modal .btn-back {
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            padding: 9px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.15s ease;
+            display: none;
+        }
+
+        #rea-modal .btn-back:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        #rea-modal .btn-next {
+            background: #006438;
+            border: none;
+            color: #ffffff;
+            padding: 9px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #rea-modal .btn-next:hover {
+            background: #004d2b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 100, 56, 0.3);
+        }
+
+        #rea-modal .btn-next:active {
+            transform: translateY(0);
+        }
+
+        /* Validation toast */
+        #rea-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1f2937;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 999999;
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        #rea-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            #rea-modal {
+                max-height: 95vh;
+                border-radius: 16px;
+            }
+
+            #rea-modal .modal-hdr,
+            #rea-modal .modal-body,
+            #rea-modal .modal-ftr {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            #rea-modal .progress-track {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            #rea-modal .fg {
+                grid-template-columns: 1fr;
+            }
+
+            #rea-modal .fg .span2 {
+                grid-column: span 1;
+            }
+
+            #rea-modal .multi-checks {
+                grid-template-columns: 1fr;
+            }
+
+            #rea-modal .prog-label {
+                display: none;
+            }
+
+            #rea-modal .review-label {
+                min-width: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill"
+            style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s; animation-delay: 0s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -8deg; width: 300px; height: 80px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); bottom: 10%; left: 10%; animation-duration: 20s; animation-delay: -5s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 20deg; width: 350px; height: 90px; background: linear-gradient(135deg, rgba(0,100,56,0.12), transparent); top: 25%; right: 15%; animation-duration: 14s; animation-delay: -3s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -25deg; width: 250px; height: 60px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 5%; left: 35%; animation-duration: 16s; animation-delay: -7s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 35deg; width: 450px; height: 110px; background: linear-gradient(135deg, rgba(0,100,56,0.06), transparent); top: 50%; left: -10%; animation-duration: 19s; animation-delay: -1s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -10deg; width: 400px; height: 100px; background: linear-gradient(135deg, rgba(0,100,56,0.07), transparent); bottom: 20%; right: 30%; animation-duration: 17s; animation-delay: -4s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 45deg; width: 200px; height: 50px; background: linear-gradient(135deg, rgba(0,100,56,0.15), transparent); top: 40%; right: 5%; animation-duration: 12s; animation-delay: -6s;">
+        </div>
+
+        <!-- Bottom Fade to blend securely -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Main Content (Hero Section styled after August Events) -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+
+        <!-- Massive Text -->
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full shadow-text"
+            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; font-size: min(16vw, 12rem); color: #000000; letter-spacing: -0.05em; margin-top: 15vw; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+            Careers
+        </h1>
+        <!-- Breadcrumb -->
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color: #006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a> Careers
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index: 10;">
+            <!-- Image 1: Scattered top-left -->
+            <div class="absolute" style="top: 29%; left: 8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 13vw; min-width: 100px; max-width: 180px; aspect-ratio: 4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Collage 1">
+                </div>
+            </div>
+
+            <!-- Image 2: Scattered mid center-left -->
+            <div class="absolute z-10" style="top: 5%; left: 35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 29vw; min-width: 240px; max-width: 450px; aspect-ratio: 4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Collage 2">
+                </div>
+            </div>
+
+            <!-- Image 3: Scattered right -->
+            <div class="absolute" style="top: 10%; right: 2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 15vw; min-width: 140px; max-width: 240px; aspect-ratio: 4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Collage 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About REA Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-12 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position: relative; z-index: 20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <!-- Learn about REA Section -->
+            <p id="about-rea-text"
+                class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-relaxed relative">
+                Join Us in Powering Nigeria’s Future
+                At the Rural Electrification Agency (REA), we are committed to transforming lives
+                by expanding access to sustainable and reliable electricity across Nigeria.
+                We are always looking for passionate, skilled, and driven professionals who are
+                eager to contribute to national development and make a lasting impact in
+                underserved communities.
+
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Work with REA? Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-12 relative z-20" data-aos="fade-up"
+        data-aos-duration="1000">
+        <div class="flex flex-col md:flex-row justify-between w-full relative">
+
+            <!-- Cards Track -->
+            <div class="grid gap-4 w-full md:w-3/5 relative">
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-white shadow-2xl border-gray-100 rotate-3  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="-rotate-3 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-gray-900 leading-snug">
+                                    Make an Impact</h1>
+                                <p class="text-xl md:text-lg text-gray-600 leading-relaxed max-w-md">
+                                    Working at REA means contributing to projects that directly improve lives,
+                                    support economic growth, and promote sustainable development across
+                                    Nigeria.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-transparent  shadow-2xl border-green-800 -rotate-6  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="background-color: #006438; width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #ffffff, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="rotate-6 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-white leading-snug">
+                                    Professional Growth
+                                </h1>
+                                <p class="text-xl md:text-lg text-white leading-relaxed max-w-md">
+                                    We provide opportunities for learning, capacity development, and career
+                                    advancement in a dynamic and impactful sector.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-gray-900 shadow-2xl border-gray-800 rotate-6  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="-rotate-6 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-white leading-snug">
+                                    Collaborative Environment</h1>
+                                <p class="text-xl md:text-lg text-white leading-relaxed max-w-md">
+                                    REA fosters a culture of teamwork, innovation, and excellence, working with
+                                    local and international partners.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-white shadow-2xl border-gray-100 -rotate-3  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="rotate-3 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-gray-900 leading-snug">
+                                    National & Global Exposure</h1>
+                                <p class="text-xl md:text-lg text-gray-600 leading-relaxed max-w-md">
+                                    Our programs involve collaboration with development partners and
+                                    stakeholders across the energy sector.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+            </div>
+
+            <!-- Sticky Title Track -->
+            <div class="hidden md:flex sticky items-center justify-center w-full md:w-2/5 pl-8 pointer-events-none"
+                style="top: 0; height: 100vh;">
+                <h1 class="text-4xl lg:text-6xl font-medium text-left tracking-tight text-gray-900"
+                    style="leading-tight; font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.05em; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+                    Why Work with REA?
+                </h1>
+            </div>
+
+            <!-- Mobile Sticky Title -->
+            <div class="md:hidden sticky z-30 pointer-events-none pb-8 text-center bg-white/80 mx-auto rounded-xl px-4 mt-8 w-max border border-gray-200"
+                style="top: 6rem; backdrop-filter: blur(4px);">
+                <h1 class="text-3xl font-medium tracking-tight text-gray-900 pt-2"
+                    style="font-family: 'SuisseInt', 'Unbounded', sans-serif;">
+                    Why Work with REA?
+                </h1>
+            </div>
+        </div>
+    </section>
+
+<!-- Current Opportunities Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Current Opportunities
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">There are currently no job openings. Please check back regularly for updates.</p>
+        </div>
+    </section>
+
+    <!-- Internships & Graduate Programs Section -->
+    <section id="objectives-stack" class="relative z-20" data-aos="fade-up" data-aos-duration="1000">
+
+        <!-- Section Heading at TOP -->
+        <div class="max-w-7xl mx-auto px-4 md:px-4 py-16 pb-4 text-center">
+            <h2 class="text-5xl lg:text-7xl font-medium tracking-tight text-gray-900"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.05em;">
+                Internships & Graduate Programs
+            </h2>
+            <div class="w-24 h-1 bg-primary-green mx-auto mt-6"></div>
+        </div>
+
+        <!-- Stacking Cards Track -->
+        <div class="obj-stack-track">
+
+            <!-- Objective 1 (white) -->
+            <div class="obj-item"
+                style="height:100vh;position:sticky;top:0;display:flex;align-items:center;justify-content:center;z-index:1;">
+                <div class="obj-card spotlight-container group relative overflow-hidden rounded-2xl shadow-2xl"
+                    style="width:70%;max-width:800px;height:450px;position:relative;top:calc(-5vh + 0px);transform-origin:top;background:#ffffff;border:2px solid #e5e7eb;">
+                    <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                        style="background:radial-gradient(400px circle at var(--mouse-x,50%) var(--mouse-y,50%),#006438,transparent 40%);padding:2px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;">
+                    </div>
+                    <div
+                        class="relative z-10 w-full h-full px-10 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col justify-center items-start">
+                        <span class="text-xs font-bold tracking-widest text-primary-green mb-4 uppercase">
+                            01</span>
+                        <p class="text-2xl md:text-2xl font-medium tracking-tight text-gray-900 leading-relaxed">Create
+                            REA offers internship and early-career opportunities for young professionals and
+                            graduates seeking experience in the energy sector.
+                            Opportunities <br>
+                            • Internship placements under the NEXTGEN RESCO Programme <br>
+                            • Graduate trainee programs during NYSC <br>
+                            These programs provide hands-on experience and exposure to real-world
+                            projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance notice section Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-12 relative z-20" data-aos="fade-up"
+        data-aos-duration="1000">
+        <div class="flex flex-col md:flex-row justify-between w-full relative">
+
+            <!-- Cards Track -->
+            <div class="grid gap-4 w-full md:w-3/5 relative">
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-white shadow-2xl border-gray-100 rotate-3  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="-rotate-3 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-gray-900 leading-snug">
+                                    REA does not charge any fees for job applications
+                                </h1>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-transparent  shadow-2xl border-green-800 -rotate-6  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="background-color: #006438; width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #ffffff, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="rotate-6 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-white leading-snug">
+                                    All recruitment announcements are published on the official website, social media platforms and National Dailies
+                                </h1>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+
+                <figure class="sticky flex items-center justify-center pointer-events-none"
+                    style="top: 15vh; height: 85vh;">
+                    <article
+                        class="spotlight-container relative group overflow-hidden rounded-2xl bg-gray-900 shadow-2xl border-gray-800 rotate-6  pointer-events-auto transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
+                        style="width: 100%; max-width: 580px; height: 520px;">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"
+                            style="background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #006438, transparent 40%); padding: 2px; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;">
+                        </div>
+                        <div
+                            class="relative z-10 w-full h-full sm:px-8 px-6 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col items-center justify-center text-center">
+                            <div class="-rotate-6 w-full h-full flex flex-col items-center justify-center gap-4">
+                                <h1
+                                    class="text-2xl md:text-3xl font-bold capitalize tracking-tight text-white leading-snug">
+                                    Applicants are advised to beware of fraudulent recruitment schemes
+                                </h1>
+                            </div>
+                        </div>
+                    </article>
+                </figure>
+            </div>
+
+            <!-- Sticky Title Track -->
+            <div class="hidden md:flex sticky items-center justify-center w-full md:w-2/5 pl-8 pointer-events-none"
+                style="top: 0; height: 100vh;">
+                <h1 class="text-4xl lg:text-6xl font-medium text-left tracking-tight text-gray-900"
+                    style="leading-tight; font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.05em; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+                    Important Notice
+                </h1>
+            </div>
+
+            <!-- Mobile Sticky Title -->
+            <div class="md:hidden sticky z-30 pointer-events-none pb-8 text-center bg-white/80 mx-auto rounded-xl px-4 mt-8 w-max border border-gray-200"
+                style="top: 6rem; backdrop-filter: blur(4px);">
+                <h1 class="text-3xl font-medium tracking-tight text-gray-900 pt-2"
+                    style="font-family: 'SuisseInt', 'Unbounded', sans-serif;">
+                    Important Notice
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Apply Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                How to Apply
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">The procedure for application will be published when there is an opening.</p>
+        </div>
+    </section>
+
+    <!-- Equal Opportunity Statement Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Equal Opportunity Statement
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">REA is an equal opportunity employer and is committed to diversity and inclusion. All qualified applicants will be considered without regard to gender, ethnicity, religion, or background.</p>
+        </div>
+    </section>
+
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false
+        });
+
+        // Load components
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadFooter === 'function') loadStickyFooter();
+
+            // Line-by-Line Scroll Text Animation Logic
+            const targetElement = document.getElementById('about-rea-text');
+            if (targetElement) {
+                const text = targetElement.textContent.trim();
+                const words = text.split(/\s+/);
+                targetElement.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    targetElement.appendChild(span);
+                    targetElement.appendChild(document.createTextNode(' '));
+                });
+
+                function calculateLineDelays() {
+                    let currentLineY = -1;
+                    let lineIndex = -1;
+                    const spans = targetElement.querySelectorAll('span.scroll-text-effect');
+                    spans.forEach(span => {
+                        if (span.offsetTop > currentLineY + 5) {
+                            lineIndex++;
+                            currentLineY = span.offsetTop;
+                        }
+                        span.style.transitionDelay = `${lineIndex * 0.15}s`;
+                    });
+                }
+
+                setTimeout(calculateLineDelays, 150);
+                window.addEventListener('resize', calculateLineDelays);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                observer.observe(targetElement);
+            }
+
+            // Spotlight proximity hover logic
+            document.querySelectorAll('.spotlight-container').forEach(container => {
+                container.addEventListener('mousemove', e => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    container.style.setProperty('--mouse-x', `${x}px`);
+                    container.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

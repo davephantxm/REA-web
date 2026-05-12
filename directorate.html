@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorate - Rural Electrification Agency (REA)</title>
+    <meta name="description" content="Explore the Directorate of the Rural Electrification Agency (REA) of Nigeria.">
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Essential Animation Keyframes */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Word-by-word scroll reveal (matches aboutus.html) */
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ambient Floating Pills */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Linear Modal ───────────────────────────────────────── */
+        .dir-card {
+            border-radius: 12px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .dir-card:hover {
+            background: #f3f4f6;
+            box-shadow: 0 8px 32px rgba(0,100,56,0.12);
+            transform: translateY(-2px);
+        }
+        .dir-card-icon {
+            width: 100%;
+            height: 13rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+        }
+        .dir-card-icon svg {
+            width: 6rem;
+            height: 6rem;
+            color: #006438;
+        }
+        .dir-card-body {
+            padding: 1rem 1.25rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex: 1;
+            position: relative;
+        }
+        .dir-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .dir-plus-btn {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background: #e5e7eb;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .dir-plus-btn:hover { background: #d1d5db; }
+        .dir-plus-btn svg { width: 1.25rem; height: 1.25rem; }
+
+        /* Overlay */
+        .dir-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #b8d4c8 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+        .dir-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .dir-modal-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(40px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+        }
+        .dir-overlay.open .dir-modal-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .dir-modal-icon-band {
+            width: 100%;
+            padding: 3rem 0 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+        }
+        .dir-modal-icon-band svg { width: 8rem; height: 8rem; color: #006438; }
+        .dir-modal-body { padding: 2rem 2.5rem 3rem; }
+        .dir-modal-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .dir-modal-headed {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 1.25rem;
+        }
+        .dir-modal-desc {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+        .dir-modal-dept-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        .dir-modal-dept-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dir-modal-dept-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #374151;
+            font-size: 0.95rem;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .dir-modal-dept-list li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #006438;
+            flex-shrink: 0;
+        }
+        .dir-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            line-height: 1;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .dir-close-btn:hover { background: #e5e7eb; }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill"
+            style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s; animation-delay: 0s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -8deg; width: 300px; height: 80px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); bottom: 10%; left: 10%; animation-duration: 20s; animation-delay: -5s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 20deg; width: 350px; height: 90px; background: linear-gradient(135deg, rgba(0,100,56,0.12), transparent); top: 25%; right: 15%; animation-duration: 14s; animation-delay: -3s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -25deg; width: 250px; height: 60px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 5%; left: 35%; animation-duration: 16s; animation-delay: -7s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 35deg; width: 450px; height: 110px; background: linear-gradient(135deg, rgba(0,100,56,0.06), transparent); top: 50%; left: -10%; animation-duration: 19s; animation-delay: -1s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -10deg; width: 400px; height: 100px; background: linear-gradient(135deg, rgba(0,100,56,0.07), transparent); bottom: 20%; right: 30%; animation-duration: 17s; animation-delay: -4s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 45deg; width: 200px; height: 50px; background: linear-gradient(135deg, rgba(0,100,56,0.15), transparent); top: 40%; right: 5%; animation-duration: 12s; animation-delay: -6s;">
+        </div>
+
+        <!-- Bottom Fade -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+
+        <!-- Massive Hero Title -->
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full"
+            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; font-size: min(14vw, 12rem); color: #000000; letter-spacing: -0.05em; margin-top: 10vw; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+            Directorates
+        </h1>
+
+        <!-- Breadcrumb -->
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color: #006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a> Directorates
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index: 10;">
+            <!-- Image 1: top-left -->
+            <div class="absolute" style="top: 29%; left: 8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 13vw; min-width: 100px; max-width: 180px; aspect-ratio: 4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Directorate 1">
+                </div>
+            </div>
+
+            <!-- Image 2: top center -->
+            <div class="absolute z-10" style="top: 5%; left: 35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 29vw; min-width: 240px; max-width: 450px; aspect-ratio: 4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Directorate 2">
+                </div>
+            </div>
+
+            <!-- Image 3: top-right -->
+            <div class="absolute" style="top: 10%; right: 2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 15vw; min-width: 140px; max-width: 240px; aspect-ratio: 4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Directorate 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ─── Intro Writeup ───────────────────────────────────────── -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-4 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position: relative; z-index: 20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <p id="dir-intro-text"
+                class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-relaxed">
+                The Rural Electrification Agency (REA) operates through three core Directorates
+                that provide strategic oversight and coordination for the implementation of its mandate.
+                Each Directorate is headed by an Executive Director and is responsible for
+                supervising specific departments and driving key aspects of the Agency's operations.
+            </p>
+        </div>
+    </section>
+
+    <!-- ─── Directorate Cards (Linear Modal) ─────────────────────── -->
+    <section class="max-w-5xl mx-auto px-4 md:px-8 py-16 mb-24 relative z-20" data-aos="fade-up" data-aos-duration="1000">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Card 1 – Technical Services: electricity tower / bolt -->
+            <div class="dir-card" onclick="openDirModal('technical')">
+                <div class="dir-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
+                </div>
+                <div class="dir-card-body">
+                    <div class="dir-card-title">Technical Services<br>Directorate</div>
+                    <button class="dir-plus-btn" onclick="event.stopPropagation(); openDirModal('technical')" aria-label="Open Technical Services">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 – REF: shield-check / grant protection -->
+            <div class="dir-card" onclick="openDirModal('ref')">
+                <div class="dir-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                    </svg>
+                </div>
+                <div class="dir-card-body">
+                    <div class="dir-card-title">Rural Electrification<br>Fund Directorate</div>
+                    <button class="dir-plus-btn" onclick="event.stopPropagation(); openDirModal('ref')" aria-label="Open REF Directorate">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 – Corporate Services: user group -->
+            <div class="dir-card" onclick="openDirModal('corporate')">
+                <div class="dir-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                    </svg>
+                </div>
+                <div class="dir-card-body">
+                    <div class="dir-card-title">Corporate Services<br>Directorate</div>
+                    <button class="dir-plus-btn" onclick="event.stopPropagation(); openDirModal('corporate')" aria-label="Open Corporate Services">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ─── Modals ────────────────────────────────────────────────── -->
+
+    <!-- Technical Services Modal -->
+    <div id="modal-technical" class="dir-overlay" onclick="closeDirModal(this)">
+        <div class="dir-modal-card" onclick="event.stopPropagation()">
+            <button class="dir-close-btn" onclick="closeDirModal(document.getElementById('modal-technical'))" aria-label="Close">&#x2715;</button>
+            <div class="dir-modal-icon-band">
+                <!-- Lightning bolt: Technical Services -->
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+            </div>
+            <div class="dir-modal-body">
+                <h2 class="dir-modal-title">Technical Services Directorate</h2>
+                <p class="dir-modal-desc">The Technical Services Directorate is responsible for the planning, execution, and supervision of electrification projects across the country. It ensures that all projects are delivered in line with technical standards, quality requirements, and national electrification goals.</p>
+                <p class="dir-modal-desc">The Directorate plays a key role in translating REA's programs into tangible infrastructure and energy solutions.</p>
+                <p class="dir-modal-dept-label">Departments under this Directorate:</p>
+                <ul class="dir-modal-dept-list">
+                    <li>Projects Department</li>
+                    <li>Monitoring &amp; Evaluation (M&amp;E)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- REF Directorate Modal -->
+    <div id="modal-ref" class="dir-overlay" onclick="closeDirModal(this)">
+        <div class="dir-modal-card" onclick="event.stopPropagation()">
+            <button class="dir-close-btn" onclick="closeDirModal(document.getElementById('modal-ref'))" aria-label="Close">&#x2715;</button>
+            <div class="dir-modal-icon-band">
+                <!-- Shield-check: REF -->
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                </svg>
+            </div>
+            <div class="dir-modal-body">
+                <h2 class="dir-modal-title">Rural Electrification Fund (REF) Directorate</h2>
+                <p class="dir-modal-desc">The REF Directorate oversees the management and administration of the Rural Electrification Fund. It is responsible for facilitating private sector participation through funding mechanisms, grants, and incentives aimed at accelerating electrification in communities.</p>
+                <p class="dir-modal-desc">The Directorate ensures transparency, efficiency, and impact in the deployment of funding support.</p>
+                <p class="dir-modal-dept-label">Departments under this Directorate:</p>
+                <ul class="dir-modal-dept-list">
+                    <li>Rural Electrification Fund (REF) Department</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corporate Services Modal -->
+    <div id="modal-corporate" class="dir-overlay" onclick="closeDirModal(this)">
+        <div class="dir-modal-card" onclick="event.stopPropagation()">
+            <button class="dir-close-btn" onclick="closeDirModal(document.getElementById('modal-corporate'))" aria-label="Close">&#x2715;</button>
+            <div class="dir-modal-icon-band">
+                <!-- User group: Corporate Services -->
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                </svg>
+            </div>
+            <div class="dir-modal-body">
+                <h2 class="dir-modal-title">Corporate Services Directorate</h2>
+                <p class="dir-modal-desc">The Corporate Services Directorate provides administrative, financial, legal, and institutional support services that enable the effective functioning of the Agency.</p>
+                <p class="dir-modal-desc">It ensures strong governance, efficient resource management, and institutional coordination across all REA operations.</p>
+                <p class="dir-modal-dept-label">Departments under this Directorate:</p>
+                <ul class="dir-modal-dept-list">
+                    <li>Human Resources Management (HRM)</li>
+                    <li>Finance & Accounts</li>
+                    <li>Promotions, Information & Outreach (PIO)</li>
+                    <li>Planning, Research & Development (PR&D)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal JS -->
+    <script>
+        function openDirModal(id) {
+            const overlay = document.getElementById('modal-' + id);
+            if (!overlay) return;
+            document.body.style.overflow = 'hidden';
+            overlay.classList.add('open');
+        }
+        function closeDirModal(overlay) {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.dir-overlay.open').forEach(el => closeDirModal(el));
+            }
+        });
+    </script>
+
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false });
+    </script>
+
+    <!-- Parallax Hero Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) {
+                    parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                }
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Word-by-word blur-fade scroll reveal (matches aboutus.html)
+            const introEl = document.getElementById('dir-intro-text');
+            if (introEl) {
+                const text = introEl.textContent.trim();
+                const words = text.split(/\s+/);
+                introEl.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    introEl.appendChild(span);
+                    introEl.appendChild(document.createTextNode(' '));
+                });
+
+                function calcDelays() {
+                    let curY = -1, lineIdx = -1;
+                    introEl.querySelectorAll('span.scroll-text-effect').forEach(sp => {
+                        if (sp.offsetTop > curY + 5) { lineIdx++; curY = sp.offsetTop; }
+                        sp.style.transitionDelay = `${lineIdx * 0.15}s`;
+                    });
+                }
+                setTimeout(calcDelays, 150);
+                window.addEventListener('resize', calcDelays);
+
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+                obs.observe(introEl);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

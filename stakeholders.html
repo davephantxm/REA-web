@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Requirements</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Essential Animation Keyframes (imported from index.html) */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Ambient Geometric Pills Animation */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* =============================================
+           REGISTRATION MODAL STYLES
+           ============================================= */
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #rea-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 16px;
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+
+        #rea-modal-overlay.open {
+            display: flex;
+        }
+
+        #rea-modal {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 740px;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06);
+            animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modal Header */
+        #rea-modal .modal-hdr {
+            padding: 22px 28px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        #rea-modal .modal-hdr-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #rea-modal .modal-logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #006438;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .modal-hdr h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #rea-modal .modal-hdr p {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 1px;
+        }
+
+        #rea-modal .modal-close {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #6b7280;
+            font-size: 16px;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .modal-close:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+
+        /* Progress Steps */
+        #rea-modal .progress-track {
+            padding: 18px 28px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+            background: #fafaf9;
+        }
+
+        #rea-modal .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        #rea-modal .prog-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        #rea-modal .prog-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            width: 100%;
+            height: 1.5px;
+            background: #e5e7eb;
+            z-index: 0;
+            transition: background 0.3s ease;
+        }
+
+        #rea-modal .prog-step.done:not(:last-child)::after {
+            background: #006438;
+        }
+
+        #rea-modal .prog-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: 1.5px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #9ca3af;
+            z-index: 1;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        #rea-modal .prog-step.active .prog-num {
+            background: #006438;
+            border-color: #006438;
+            color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(0, 100, 56, 0.15);
+        }
+
+        #rea-modal .prog-step.done .prog-num {
+            background: #006438;
+            border-color: #006438;
+            color: #ffffff;
+        }
+
+        #rea-modal .prog-label {
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 5px;
+            font-weight: 500;
+            text-align: center;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        #rea-modal .prog-step.active .prog-label {
+            color: #006438;
+        }
+
+        #rea-modal .prog-step.done .prog-label {
+            color: #374151;
+        }
+
+        /* Modal Body */
+        #rea-modal .modal-body {
+            padding: 28px;
+            height: 400px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #rea-modal .modal-body::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 2px;
+        }
+
+        /* Section Title */
+        #rea-modal .sec-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #rea-modal .sec-title-badge {
+            background: #006438;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            font-family: sans-serif;
+        }
+
+        /* Field Grid */
+        #rea-modal .fg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 18px;
+        }
+
+        #rea-modal .fg.one-col {
+            grid-template-columns: 1fr;
+        }
+
+        #rea-modal .fg .span2 {
+            grid-column: span 2;
+        }
+
+        #rea-modal .field-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        #rea-modal label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #374151;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        #rea-modal label .req {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        #rea-modal label .opt {
+            color: #9ca3af;
+            font-weight: 400;
+            font-size: 11px;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-left: 4px;
+        }
+
+        #rea-modal input[type="text"],
+        #rea-modal input[type="email"],
+        #rea-modal input[type="tel"],
+        #rea-modal input[type="url"],
+        #rea-modal input[type="number"],
+        #rea-modal input[type="date"],
+        #rea-modal select,
+        #rea-modal textarea {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #111827;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        #rea-modal input[type="text"]:focus,
+        #rea-modal input[type="email"]:focus,
+        #rea-modal input[type="tel"]:focus,
+        #rea-modal input[type="url"]:focus,
+        #rea-modal input[type="number"]:focus,
+        #rea-modal input[type="date"]:focus,
+        #rea-modal select:focus,
+        #rea-modal textarea:focus {
+            border-color: #006438;
+            box-shadow: 0 0 0 3px rgba(0, 100, 56, 0.12);
+        }
+
+        #rea-modal input.invalid,
+        #rea-modal select.invalid,
+        #rea-modal textarea.invalid {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        #rea-modal textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.6;
+        }
+
+        #rea-modal select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        /* File Upload */
+        #rea-modal .file-upload-wrap {
+            position: relative;
+        }
+
+        #rea-modal input[type="file"] {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 13px;
+            font-family: inherit;
+            border: 1.5px dashed #d1d5db;
+            border-radius: 10px;
+            background: #fafaf9;
+            color: #374151;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        #rea-modal input[type="file"]:hover {
+            border-color: #006438;
+            background: #f0faf4;
+        }
+
+        #rea-modal input[type="file"]:focus {
+            border-color: #006438;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 100, 56, 0.12);
+        }
+
+        #rea-modal .field-hint {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+
+        #rea-modal .field-error {
+            font-size: 11px;
+            color: #dc2626;
+            margin-top: 2px;
+            display: none;
+        }
+
+        /* Multi-checkbox */
+        #rea-modal .multi-checks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        #rea-modal .check-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        #rea-modal .check-item:hover {
+            border-color: #006438;
+            background: #f0faf4;
+        }
+
+        #rea-modal .check-item input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #006438;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .check-item span {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        /* Declaration checkbox */
+        #rea-modal .decl-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fdf9;
+            border: 1.5px solid #d1fae5;
+            border-radius: 12px;
+        }
+
+        #rea-modal .decl-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #006438;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        #rea-modal .decl-row label {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        /* Divider */
+        #rea-modal .sec-divider {
+            border: none;
+            border-top: 1px solid #f3f4f6;
+            margin: 20px 0;
+        }
+
+        /* Section panel */
+        #rea-modal .sec-panel {
+            display: none;
+        }
+
+        #rea-modal .sec-panel.active {
+            display: block;
+        }
+
+        /* Review Panel */
+        #rea-modal .review-group {
+            margin-bottom: 20px;
+        }
+
+        #rea-modal .review-group-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #006438;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        #rea-modal .review-row {
+            display: flex;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #f9fafb;
+            font-size: 13px;
+        }
+
+        #rea-modal .review-label {
+            min-width: 170px;
+            color: #9ca3af;
+            flex-shrink: 0;
+        }
+
+        #rea-modal .review-val {
+            color: #111827;
+            word-break: break-word;
+        }
+
+        #rea-modal .review-empty {
+            color: #d1d5db;
+            font-style: italic;
+        }
+
+        /* Success */
+        #rea-modal .success-wrap {
+            text-align: center;
+            padding: 48px 28px;
+        }
+
+        #rea-modal .success-circle {
+            width: 72px;
+            height: 72px;
+            background: #006438;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 0 12px rgba(0, 100, 56, 0.1);
+        }
+
+        #rea-modal .success-circle svg {
+            width: 32px;
+            height: 32px;
+            stroke: #ffffff;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        #rea-modal .success-wrap h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            font-family: 'SuisseInt', 'Unbounded', sans-serif;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        #rea-modal .success-wrap p {
+            font-size: 14px;
+            color: #6b7280;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        #rea-modal .success-ref {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0faf4;
+            border: 1px solid #d1fae5;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #006438;
+            font-weight: 600;
+        }
+
+        /* Modal Footer */
+        #rea-modal .modal-ftr {
+            padding: 16px 28px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            background: #fafaf9;
+        }
+
+        #rea-modal .step-info {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        #rea-modal .step-info strong {
+            color: #374151;
+        }
+
+        #rea-modal .ftr-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #rea-modal .btn-back {
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            padding: 9px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.15s ease;
+            display: none;
+        }
+
+        #rea-modal .btn-back:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        #rea-modal .btn-next {
+            background: #006438;
+            border: none;
+            color: #ffffff;
+            padding: 9px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #rea-modal .btn-next:hover {
+            background: #004d2b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 100, 56, 0.3);
+        }
+
+        #rea-modal .btn-next:active {
+            transform: translateY(0);
+        }
+
+        /* Validation toast */
+        #rea-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1f2937;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 999999;
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        #rea-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            #rea-modal {
+                max-height: 95vh;
+                border-radius: 16px;
+            }
+
+            #rea-modal .modal-hdr,
+            #rea-modal .modal-body,
+            #rea-modal .modal-ftr {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            #rea-modal .progress-track {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            #rea-modal .fg {
+                grid-template-columns: 1fr;
+            }
+
+            #rea-modal .fg .span2 {
+                grid-column: span 1;
+            }
+
+            #rea-modal .multi-checks {
+                grid-template-columns: 1fr;
+            }
+
+            #rea-modal .prog-label {
+                display: none;
+            }
+
+            #rea-modal .review-label {
+                min-width: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill"
+            style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s; animation-delay: 0s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -8deg; width: 300px; height: 80px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); bottom: 10%; left: 10%; animation-duration: 20s; animation-delay: -5s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 20deg; width: 350px; height: 90px; background: linear-gradient(135deg, rgba(0,100,56,0.12), transparent); top: 25%; right: 15%; animation-duration: 14s; animation-delay: -3s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -25deg; width: 250px; height: 60px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 5%; left: 35%; animation-duration: 16s; animation-delay: -7s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 35deg; width: 450px; height: 110px; background: linear-gradient(135deg, rgba(0,100,56,0.06), transparent); top: 50%; left: -10%; animation-duration: 19s; animation-delay: -1s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -10deg; width: 400px; height: 100px; background: linear-gradient(135deg, rgba(0,100,56,0.07), transparent); bottom: 20%; right: 30%; animation-duration: 17s; animation-delay: -4s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 45deg; width: 200px; height: 50px; background: linear-gradient(135deg, rgba(0,100,56,0.15), transparent); top: 40%; right: 5%; animation-duration: 12s; animation-delay: -6s;">
+        </div>
+
+        <!-- Bottom Fade to blend securely -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Main Content (Hero Section styled after August Events) -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+
+        <!-- Massive Text -->
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full shadow-text"
+            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; font-size: min(12vw, 10rem); color: #000000; letter-spacing: -0.05em; margin-top: 15vw; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+            Eligibility Requirements
+        </h1>
+        <!-- Breadcrumb -->
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color: #006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a>Eligibility Requirements
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index: 10;">
+            <!-- Image 1: Scattered top-left -->
+            <div class="absolute" style="top: 29%; left: 8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 13vw; min-width: 100px; max-width: 180px; aspect-ratio: 4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Collage 1">
+                </div>
+            </div>
+
+            <!-- Image 2: Scattered mid center-left -->
+            <div class="absolute z-10" style="top: 5%; left: 35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 29vw; min-width: 240px; max-width: 450px; aspect-ratio: 4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Collage 2">
+                </div>
+            </div>
+
+            <!-- Image 3: Scattered right -->
+            <div class="absolute" style="top: 10%; right: 2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 15vw; min-width: 140px; max-width: 240px; aspect-ratio: 4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Collage 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About REA Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-12 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position: relative; z-index: 20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <!-- Learn about REA Section -->
+            <p id="about-rea-text"
+                class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-relaxed relative">
+                Through our programs and initiatives, we provide opportunities for private sector participation in the
+                deployment
+                of mini-grids, solar home systems, and captive power solutions in underserved and off-grid communities.
+            </p>
+        </div>
+        <!-- CTA -->
+        <div class="text-center mt-10" data-aos="fade-up" data-aos-delay="200">
+            <button onclick="openREAModal()"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-lg"
+                style="background-color: #006438; border: none; cursor: pointer;">
+                Sign Up &rarr;
+            </button>
+        </div>
+    </section>
+
+    <!-- Who Should Register Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Who Should Sign Up?
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">This portal is open to:</p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 py-6">
+
+            <!-- Card 1: Renewable Energy Developers -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v1.5M12 19.5V21M4.219 4.219l1.061 1.061M17.72 17.72l1.06 1.06M3 12h1.5M19.5 12H21M4.219 19.781l1.061-1.06M17.72 6.28l1.06-1.061M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 8.25h16.5M3.75 15.75h16.5" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Renewable Energy Developers
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Mini-grid &amp; solar providers building clean energy
+                    access in underserved communities.</p>
+            </div>
+
+            <!-- Card 2: EPC Contractors -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l5.654-4.655m5.65-5.65 3.32-3.32a1.5 1.5 0 0 0-2.122-2.12l-3.32 3.32" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    EPC Contractors
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Engineering, procurement &amp; construction contractors
+                    delivering energy infrastructure projects.</p>
+            </div>
+
+            <!-- Card 3: RESCOs -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    RESCOs
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Renewable Energy Service Companies offering end-to-end
+                    energy solutions to communities.</p>
+            </div>
+
+            <!-- Card 4: IPPs -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Independent Power Producers (IPPs)
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Private power generation entities supplying electricity
+                    to the national or off-grid markets.</p>
+            </div>
+
+            <!-- Card 5: DISCOs -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Distribution Companies (DISCOs)
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Licensed distribution companies managing electricity
+                    delivery to end consumers within franchise areas.</p>
+            </div>
+
+            <!-- Card 6: Technical Consultants -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Technical Consultants &amp; Project Developers
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Experts and firms providing technical advisory,
+                    feasibility, and project development services in the energy sector.</p>
+            </div>
+
+            <!-- Card 7: Financial Institutions -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Financial Institutions &amp; Investors
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Banks, DFIs, and impact investors seeking partnership
+                    opportunities in Nigeria's clean energy ecosystem.</p>
+            </div>
+
+            <!-- Card 8: Interested Persons -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Interested individuals
+                </div>
+                <p class="text-lg text-gray-600 leading-relaxed">Interested individuals</p>
+            </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-10" data-aos="fade-up" data-aos-delay="200">
+            <button onclick="openREAModal()"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-lg"
+                style="background-color: #006438; border: none; cursor: pointer;">
+                Sign Up &rarr;
+            </button>
+        </div>
+    </section>
+
+    <style>
+        .wsr-feature:hover .wsr-bar {
+            height: 2rem;
+            background-color: #006438;
+        }
+
+        .wsr-feature .wsr-bar {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            border-radius: 0 9999px 9999px 0;
+            background-color: #e5e7eb;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: height 0.2s ease, background-color 0.2s ease;
+            height: 1.5rem;
+        }
+    </style>
+
+    <!-- Why Register With REA Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Why Sign up With REA?
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">By signing up, you will:</p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 relative z-10 py-6">
+
+            <!-- Card 1 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Gain access to REA programs and funding opportunities
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Explore opportunity to participate in electrification projects nationwide
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Receive notifications on tenders and application windows
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Be listed in our energy stakeholders database
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Partner with government and development agencies
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Contribute to Nigeria's energy access expansion
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-10" data-aos="fade-up" data-aos-delay="200">
+            <button onclick="openREAModal()"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-lg"
+                style="background-color: #006438; border: none; cursor: pointer;">
+                Sign Up &rarr;
+            </button>
+        </div>
+    </section>
+
+    <!-- What Happens After Registration Section -->
+    <!--<section id="objectives-stack" class="relative z-20" data-aos="fade-up" data-aos-duration="1000">-->
+
+    <!-- Section Heading at TOP -->
+    <!--    <div class="max-w-7xl mx-auto px-4 md:px-4 py-16 pb-4 text-center">-->
+    <!--        <h2 class="text-5xl lg:text-7xl font-medium tracking-tight text-gray-900"-->
+    <!--            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.05em;">-->
+    <!--            What Happens-->
+    <!--        </h2>-->
+    <!--        <h2 class="text-5xl lg:text-7xl font-medium tracking-tight text-gray-900"-->
+    <!--            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.05em;">-->
+    <!--            After Sign up?-->
+    <!--        </h2>-->
+    <!--        <div class="w-24 h-1 bg-primary-green mx-auto mt-6"></div>-->
+    <!--    </div>-->
+
+    <!-- Stacking Cards Track -->
+    <!--    <div class="obj-stack-track">-->
+
+    <!-- Objective 1 (white) -->
+    <!--        <div class="obj-item"-->
+    <!--            style="height:100vh;position:sticky;top:0;display:flex;align-items:center;justify-content:center;z-index:1;">-->
+    <!--            <div class="obj-card spotlight-container group relative overflow-hidden rounded-2xl shadow-2xl"-->
+    <!--                style="width:70%;max-width:800px;height:450px;position:relative;top:calc(-5vh + 0px);transform-origin:top;background:#ffffff;border:2px solid #e5e7eb;">-->
+    <!--                <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"-->
+    <!--                    style="background:radial-gradient(400px circle at var(--mouse-x,50%) var(--mouse-y,50%),#006438,transparent 40%);padding:2px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;">-->
+    <!--                </div>-->
+    <!--                <div-->
+    <!--                    class="relative z-10 w-full h-full px-10 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col justify-center items-start">-->
+    <!--                    <span class="text-xs font-bold tracking-widest text-primary-green mb-4 uppercase">-->
+    <!--                        01</span>-->
+    <!--                    <p class="text-2xl md:text-2xl font-medium tracking-tight text-gray-900 leading-relaxed">Create-->
+    <!--                        Your company will be added to the REA database of qualified partners</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+
+    <!-- Objective 2 (green) -->
+    <!--        <div class="obj-item"-->
+    <!--            style="height:100vh;position:sticky;top:0;display:flex;align-items:center;justify-content:center;z-index:2;">-->
+    <!--            <div class="obj-card spotlight-container group relative overflow-hidden rounded-2xl shadow-2xl"-->
+    <!--                style="width:70%;max-width:800px;height:450px;position:relative;top:calc(-5vh + 25px);transform-origin:top;background:#006438;">-->
+    <!--                <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"-->
+    <!--                    style="background:radial-gradient(400px circle at var(--mouse-x,50%) var(--mouse-y,50%),#ffffff,transparent 40%);padding:2px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;">-->
+    <!--                </div>-->
+    <!--                <div-->
+    <!--                    class="relative z-10 w-full h-full px-10 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col justify-center items-start">-->
+    <!--                    <span class="text-xs font-bold tracking-widest text-white/70 mb-4 uppercase">02</span>-->
+    <!--                    <p class="text-xl md:text-2xl font-medium tracking-tight text-white leading-relaxed">-->
+    <!--                        You may be invited to participate in: <br>-->
+    <!--                        • Program applications (NEP, REF, etc.) <br>-->
+    <!--                        • Procurement processes <br>-->
+    <!--                        • Pilot projects and partnerships</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+
+    <!-- Objective 3 (dark) -->
+    <!--        <div class="obj-item"-->
+    <!--            style="height:100vh;position:sticky;top:0;display:flex;align-items:center;justify-content:center;z-index:3;">-->
+    <!--            <div class="obj-card spotlight-container group relative overflow-hidden rounded-2xl shadow-2xl"-->
+    <!--                style="width:70%;max-width:800px;height:450px;position:relative;top:calc(-5vh + 50px);transform-origin:top;background:#111827;">-->
+    <!--                <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500 z-20"-->
+    <!--                    style="background:radial-gradient(400px circle at var(--mouse-x,50%) var(--mouse-y,50%),#006438,transparent 40%);padding:2px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;">-->
+    <!--                </div>-->
+    <!--                <div-->
+    <!--                    class="relative z-10 w-full h-full px-10 py-8 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover flex flex-col justify-center items-start">-->
+    <!--                    <span class="text-xs font-bold tracking-widest text-white mb-4 uppercase">03</span>-->
+    <!--                    <p class="text-2xl md:text-2xl font-medium tracking-tight text-white leading-relaxed">You will-->
+    <!--                        receive updates on new opportunities</p>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+
+    <!--    </div>-->
+    <!--</section>-->
+
+
+    <!-- ============================================================
+         REGISTRATION MODAL
+         ============================================================ -->
+    <div id="rea-modal-overlay" onclick="handleOverlayClick(event)">
+        <div id="rea-modal" role="dialog" aria-modal="true" aria-labelledby="rea-modal-title">
+
+            <!-- Modal Header -->
+            <div class="modal-hdr">
+                <div class="modal-hdr-left">
+                    <div class="modal-logo-dot"></div>
+                    <div>
+                        <h2 id="rea-modal-title">Stakeholder signup</h2>
+                        <p>Rural Electrification Agency — Nigeria</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeREAModal()"
+                    aria-label="Close registration form">&#x2715;</button>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress-track">
+                <div class="progress-steps">
+                    <div class="prog-step active" id="ps1">
+                        <div class="prog-num">1</div><span class="prog-label">Company</span>
+                    </div>
+                    <div class="prog-step" id="ps2">
+                        <div class="prog-num">2</div><span class="prog-label">Contact</span>
+                    </div>
+                    <div class="prog-step" id="ps3">
+                        <div class="prog-num">3</div><span class="prog-label">Experience</span>
+                    </div>
+                    <div class="prog-step" id="ps4">
+                        <div class="prog-num">4</div><span class="prog-label">Documents</span>
+                    </div>
+                    <div class="prog-step" id="ps5">
+                        <div class="prog-num">5</div><span class="prog-label">Declaration</span>
+                    </div>
+                    <div class="prog-step" id="ps6">
+                        <div class="prog-num">6</div><span class="prog-label">Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="rea-reg-form" novalidate enctype="multipart/form-data" method="POST"
+                action="submit_registration.php">
+                <div class="modal-body" id="rea-modal-body">
+
+                    <!-- SECTION 1: Company Profile -->
+                    <div class="sec-panel active" id="rea-sec1">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">01</span>
+                            Company Profile
+                        </div>
+                        <div class="fg">
+                            <div class="field-wrap span2">
+                                <label for="company_name">Company Name <span class="req">*</span></label>
+                                <input type="text" id="company_name" name="company_name"
+                                    placeholder="Enter registered company name" required>
+                                <span class="field-error" id="err_company_name">Please enter the company name.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="cac_number">CAC Registration Number <span class="req">*</span></label>
+                                <input type="text" id="cac_number" name="cac_number" placeholder="e.g. RC-1234567"
+                                    required>
+                                <span class="field-error" id="err_cac_number">Please enter your CAC number.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="tin">Tax Identification Number (TIN) <span class="req">*</span></label>
+                                <input type="text" id="tin" name="tin" placeholder="e.g. 1234567-0001" required>
+                                <span class="field-error" id="err_tin">Please enter your TIN.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="year_incorporated">Year of Incorporation <span class="req">*</span></label>
+                                <input type="number" id="year_incorporated" name="year_incorporated"
+                                    placeholder="e.g. 2015" min="1900" max="2025" required>
+                                <span class="field-error" id="err_year_incorporated">Please enter a valid year.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="company_type">Company Type <span class="req">*</span></label>
+                                <select id="company_type" name="company_type" required>
+                                    <option value="">Select company type</option>
+                                    <option value="Developer">Developer</option>
+                                    <option value="Contractor">Contractor</option>
+                                    <option value="RESCO">RESCO</option>
+                                    <option value="IPP">Independent Power Producer (IPP)</option>
+                                    <option value="DISCO">Distribution Company (DISCO)</option>
+                                    <option value="Technical Consultant">Technical Consultant / Project Developer
+                                    </option>
+                                    <option value="Financial Institution">Financial Institution / Investor</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="field-error" id="err_company_type">Please select a company type.</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label>Business Category <span class="req">*</span></label>
+                                <div class="multi-checks" id="biz_cat_group">
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="EPC"><span>EPC (Engineering, Procurement &amp;
+                                            Construction)</span></label>
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="Minigrid"><span>Minigrid Development</span></label>
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="Solar Home Systems"><span>Solar Home Systems</span></label>
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="Grid Extension"><span>Grid Extension</span></label>
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="Consulting"><span>Consulting / Advisory</span></label>
+                                    <label class="check-item"><input type="checkbox" name="biz_cat[]"
+                                            value="Power Generation"><span>Power Generation</span></label>
+                                </div>
+                                <span class="field-error" id="err_biz_cat">Please select at least one business
+                                    category.</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="company_address">Company Address <span class="req">*</span></label>
+                                <textarea id="company_address" name="company_address"
+                                    placeholder="Enter your registered company address" required></textarea>
+                                <span class="field-error" id="err_company_address">Please enter the company
+                                    address.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="state">State <span class="req">*</span></label>
+                                <select id="state" name="state" required>
+                                    <option value="">Select state</option>
+                                    <option>Abuja (FCT)</option>
+                                    <option>Abia</option>
+                                    <option>Adamawa</option>
+                                    <option>Akwa Ibom</option>
+                                    <option>Anambra</option>
+                                    <option>Bauchi</option>
+                                    <option>Bayelsa</option>
+                                    <option>Benue</option>
+                                    <option>Borno</option>
+                                    <option>Cross River</option>
+                                    <option>Delta</option>
+                                    <option>Ebonyi</option>
+                                    <option>Edo</option>
+                                    <option>Ekiti</option>
+                                    <option>Enugu</option>
+                                    <option>Gombe</option>
+                                    <option>Imo</option>
+                                    <option>Jigawa</option>
+                                    <option>Kaduna</option>
+                                    <option>Kano</option>
+                                    <option>Katsina</option>
+                                    <option>Kebbi</option>
+                                    <option>Kogi</option>
+                                    <option>Kwara</option>
+                                    <option>Lagos</option>
+                                    <option>Nasarawa</option>
+                                    <option>Niger</option>
+                                    <option>Ogun</option>
+                                    <option>Ondo</option>
+                                    <option>Osun</option>
+                                    <option>Oyo</option>
+                                    <option>Plateau</option>
+                                    <option>Rivers</option>
+                                    <option>Sokoto</option>
+                                    <option>Taraba</option>
+                                    <option>Yobe</option>
+                                    <option>Zamfara</option>
+                                </select>
+                                <span class="field-error" id="err_state">Please select a state.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="country">Country <span class="req">*</span></label>
+                                <select id="country" name="country" required>
+                                    <option value="Nigeria" selected>Nigeria</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="website">Website <span class="opt">(optional)</span></label>
+                                <input type="url" id="website" name="website" placeholder="https://www.yourcompany.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Contact Person -->
+                    <div class="sec-panel" id="rea-sec2">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">02</span>
+                            Contact Person Details
+                        </div>
+                        <div class="fg">
+                            <div class="field-wrap span2">
+                                <label for="contact_name">Contact Person Name <span class="req">*</span></label>
+                                <input type="text" id="contact_name" name="contact_name"
+                                    placeholder="Full name of primary contact" required>
+                                <span class="field-error" id="err_contact_name">Please enter the contact person's
+                                    name.</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="designation">Designation <span class="req">*</span></label>
+                                <input type="text" id="designation" name="designation"
+                                    placeholder="e.g. Managing Director, Project Manager" required>
+                                <span class="field-error" id="err_designation">Please enter your designation.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="phone">Phone Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" required>
+                                <span class="field-error" id="err_phone">Please enter a valid phone number.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="email">Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="contact@yourcompany.com"
+                                    required>
+                                <span class="field-error" id="err_email">Please enter a valid email address.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: Project Experience -->
+                    <div class="sec-panel" id="rea-sec3">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">03</span>
+                            Project Experience
+                        </div>
+                        <div class="fg">
+                            <div class="field-wrap">
+                                <label for="num_projects">Number of Projects Completed <span
+                                        class="req">*</span></label>
+                                <input type="number" id="num_projects" name="num_projects" placeholder="e.g. 12" min="0"
+                                    required>
+                                <span class="field-error" id="err_num_projects">Please enter the number of completed
+                                    projects.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="largest_project_mw">Largest Project Capacity (MW) <span
+                                        class="opt">(optional)</span></label>
+                                <input type="number" id="largest_project_mw" name="largest_project_mw"
+                                    placeholder="e.g. 2.5" step="0.01" min="0">
+                                <span class="field-hint">MW installed capacity, if applicable</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="project_portfolio">Project Portfolio <span class="req">*</span></label>
+                                <textarea id="project_portfolio" name="project_portfolio" rows="4"
+                                    placeholder="Describe your key past projects — include project name, location, technology type, installed capacity, and year of completion"
+                                    required></textarea>
+                                <span class="field-error" id="err_project_portfolio">Please describe your project
+                                    portfolio.</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="geo_coverage">Geographic Coverage <span class="req">*</span></label>
+                                <textarea id="geo_coverage" name="geo_coverage"
+                                    placeholder="List the states or countries where you have delivered energy projects"
+                                    required></textarea>
+                                <span class="field-error" id="err_geo_coverage">Please describe your geographic
+                                    coverage.</span>
+                            </div>
+                            <div class="field-wrap span2">
+                                <label for="client_references">Client References <span
+                                        class="opt">(optional)</span></label>
+                                <textarea id="client_references" name="client_references"
+                                    placeholder="List previous clients — include client name, organization, and contact information where possible"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: Document Uploads -->
+                    <div class="sec-panel" id="rea-sec4">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">04</span>
+                            Document Uploads
+                        </div>
+                        <div class="fg one-col">
+                            <div class="field-wrap">
+                                <label for="cert_incorporation">Certificate of Incorporation <span
+                                        class="req">*</span></label>
+                                <input type="file" id="cert_incorporation" name="cert_incorporation"
+                                    accept=".pdf,.jpg,.jpeg,.png" required>
+                                <span class="field-hint">PDF, JPG or PNG — max 5MB</span>
+                                <span class="field-error" id="err_cert_incorporation">Please upload your Certificate of
+                                    Incorporation.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="company_profile_doc">Company Profile <span class="req">*</span></label>
+                                <input type="file" id="company_profile_doc" name="company_profile_doc" accept=".pdf"
+                                    required>
+                                <span class="field-hint">PDF — max 10MB</span>
+                                <span class="field-error" id="err_company_profile_doc">Please upload your Company
+                                    Profile.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="tech_proposal">Technical Proposal / Capability Statement <span
+                                        class="opt">(optional)</span></label>
+                                <input type="file" id="tech_proposal" name="tech_proposal" accept=".pdf">
+                                <span class="field-hint">PDF — max 10MB</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="portfolio_doc">Evidence of Past Projects <span
+                                        class="opt">(optional)</span></label>
+                                <input type="file" id="portfolio_doc" name="portfolio_doc" accept=".pdf">
+                                <span class="field-hint">PDF portfolio — max 15MB</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="financial_doc">Financial Statements or Bank Reference Letter <span
+                                        class="opt">(optional)</span></label>
+                                <input type="file" id="financial_doc" name="financial_doc" accept=".pdf">
+                                <span class="field-hint">PDF — max 5MB</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="tax_clearance">Tax Clearance Certificate <span
+                                        class="opt">(optional)</span></label>
+                                <input type="file" id="tax_clearance" name="tax_clearance"
+                                    accept=".pdf,.jpg,.jpeg,.png">
+                                <span class="field-hint">PDF, JPG or PNG — max 5MB</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="licenses_doc">Relevant Licenses / Certifications <span
+                                        class="opt">(optional)</span></label>
+                                <input type="file" id="licenses_doc" name="licenses_doc" accept=".pdf,.jpg,.jpeg,.png">
+                                <span class="field-hint">PDF, JPG or PNG — max 5MB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5: Declaration -->
+                    <div class="sec-panel" id="rea-sec5">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">05</span>
+                            Declaration
+                        </div>
+                        <div class="fg one-col" style="gap: 18px;">
+                            <div class="field-wrap">
+                                <label for="signatory_name">Authorized Signatory Name <span class="req">*</span></label>
+                                <input type="text" id="signatory_name" name="signatory_name"
+                                    placeholder="Full legal name of authorized representative" required>
+                                <span class="field-error" id="err_signatory_name">Please enter the authorized
+                                    signatory's name.</span>
+                            </div>
+                            <div class="field-wrap">
+                                <label for="submission_date">Date <span class="req">*</span></label>
+                                <input type="date" id="submission_date" name="submission_date" required>
+                                <span class="field-error" id="err_submission_date">Please select the submission
+                                    date.</span>
+                            </div>
+                            <div class="decl-row">
+                                <input type="checkbox" id="declaration_check" name="declaration" value="yes" required>
+                                <label for="declaration_check">
+                                    I, the undersigned, hereby confirm that all information provided in this
+                                    registration form is accurate, complete, and true to the best of my knowledge. I
+                                    understand that the submission of false or misleading information may result in
+                                    immediate disqualification from REA programs and legal consequences as applicable
+                                    under Nigerian law. I authorize REA to verify the information and documents
+                                    submitted herein. <span class="req">*</span>
+                                </label>
+                            </div>
+                            <span class="field-error" id="err_declaration" style="display:none;">You must confirm the
+                                declaration to proceed.</span>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 6: Review & Submit -->
+                    <div class="sec-panel" id="rea-sec6">
+                        <div class="sec-title">
+                            <span class="sec-title-badge">06</span>
+                            Review &amp; Submit
+                        </div>
+                        <p style="font-size:13px;color:#6b7280;margin-bottom:20px;line-height:1.6;">Please review all
+                            your information below before submitting. Use the <strong>Back</strong> button to return and
+                            make any corrections.</p>
+                        <div id="rea-review-content"></div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-ftr">
+                    <span class="step-info" id="rea-step-info"><strong>Step 1</strong> of 6 — Company Profile</span>
+                    <div class="ftr-btns">
+                        <button type="button" class="btn-back" id="rea-btn-back" onclick="reaNavigate(-1)">&#8592;
+                            Back</button>
+                        <button type="button" class="btn-next" id="rea-btn-next" onclick="reaNavigate(1)">
+                            Next <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                                style="display:inline-block;vertical-align:middle;margin-top:-1px">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="rea-toast"></div>
+
+
+    <script>
+        // =============================================
+        // PAGE SCRIPTS (original)
+        // =============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) {
+                    parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                }
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Objectives scroll-scale stacking
+            (function initObjectivesStack() {
+                const section = document.getElementById('objectives-stack');
+                if (!section) return;
+                const items = section.querySelectorAll('.obj-item');
+                const n = items.length;
+                if (!n) return;
+
+                function update() {
+                    const rect = section.getBoundingClientRect();
+                    const scrolled = -rect.top;
+                    const total = rect.height - window.innerHeight;
+                    if (total <= 0) return;
+                    const progress = Math.max(0, Math.min(1, scrolled / total));
+
+                    items.forEach((item, i) => {
+                        const rangeStart = i / n;
+                        const targetScale = 1 - (n - i) * 0.05;
+                        let scale = 1;
+                        if (progress > rangeStart) {
+                            const t = Math.min(1, (progress - rangeStart) / (1 - rangeStart));
+                            scale = 1 + (targetScale - 1) * t;
+                        }
+                        const card = item.querySelector('.obj-card');
+                        if (card) card.style.transform = `scale(${scale})`;
+                    });
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                update();
+            })();
+
+            (function initFunctionsStack() {
+                const section = document.getElementById('functions-stack');
+                if (!section) return;
+                const items = section.querySelectorAll('.fn-item');
+                const n = items.length;
+                if (!n) return;
+
+                function update() {
+                    const rect = section.getBoundingClientRect();
+                    const scrolled = -rect.top;
+                    const total = rect.height - window.innerHeight;
+                    if (total <= 0) return;
+                    const progress = Math.max(0, Math.min(1, scrolled / total));
+
+                    items.forEach((item, i) => {
+                        const rangeStart = i / n;
+                        const targetScale = 1 - (n - i) * 0.05;
+                        let scale = 1;
+                        if (progress > rangeStart) {
+                            const t = Math.min(1, (progress - rangeStart) / (1 - rangeStart));
+                            scale = 1 + (targetScale - 1) * t;
+                        }
+                        const card = item.querySelector('.fn-card');
+                        if (card) card.style.transform = `scale(${scale})`;
+                    });
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                update();
+            })();
+        });
+
+        // =============================================
+        // MODAL SCRIPTS
+        // =============================================
+        let reaCurrentStep = 1;
+        const reaTotalSteps = 6;
+
+        const reaStepMeta = [
+            { label: 'Company Profile' },
+            { label: 'Contact Person Details' },
+            { label: 'Project Experience' },
+            { label: 'Document Uploads' },
+            { label: 'Declaration' },
+            { label: 'Review & Submit' }
+        ];
+
+        function openREAModal() {
+            const overlay = document.getElementById('rea-modal-overlay');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            // Set today's date
+            const today = new Date().toISOString().split('T')[0];
+            const dateField = document.getElementById('submission_date');
+            if (dateField && !dateField.value) dateField.value = today;
+        }
+
+        function closeREAModal() {
+            const overlay = document.getElementById('rea-modal-overlay');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target === document.getElementById('rea-modal-overlay')) {
+                closeREAModal();
+            }
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeREAModal();
+        });
+
+        function reaShowStep(step) {
+            for (let i = 1; i <= reaTotalSteps; i++) {
+                const panel = document.getElementById('rea-sec' + i);
+                const progStep = document.getElementById('ps' + i);
+                if (panel) panel.classList.toggle('active', i === step);
+                if (progStep) {
+                    progStep.classList.remove('active', 'done');
+                    if (i === step) progStep.classList.add('active');
+                    else if (i < step) progStep.classList.add('done');
+                }
+            }
+
+            const stepInfo = document.getElementById('rea-step-info');
+            if (stepInfo) {
+                stepInfo.innerHTML = `<strong>Step ${step}</strong> of ${reaTotalSteps} — ${reaStepMeta[step - 1].label}`;
+            }
+
+            const btnBack = document.getElementById('rea-btn-back');
+            const btnNext = document.getElementById('rea-btn-next');
+            if (btnBack) btnBack.style.display = step > 1 ? 'block' : 'none';
+            if (btnNext) {
+                if (step === reaTotalSteps) {
+                    btnNext.innerHTML = `Submit Application <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-top:-1px"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+                } else {
+                    btnNext.innerHTML = `Next <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-top:-1px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+                }
+            }
+
+            // Scroll modal body to top
+            const body = document.getElementById('rea-modal-body');
+            if (body) body.scrollTop = 0;
+
+            // Build review on last step
+            if (step === reaTotalSteps) reaRenderReview();
+        }
+
+        function reaValidateStep(step) {
+            let valid = true;
+
+            // Helper: show/hide error
+            function fieldErr(id, show, errId) {
+                const el = document.getElementById(id);
+                const err = document.getElementById(errId);
+                if (show) {
+                    if (el) el.classList.add('invalid');
+                    if (err) err.style.display = 'block';
+                    valid = false;
+                } else {
+                    if (el) el.classList.remove('invalid');
+                    if (err) err.style.display = 'none';
+                }
+            }
+
+            if (step === 1) {
+                fieldErr('company_name', !document.getElementById('company_name').value.trim(), 'err_company_name');
+                fieldErr('cac_number', !document.getElementById('cac_number').value.trim(), 'err_cac_number');
+                fieldErr('tin', !document.getElementById('tin').value.trim(), 'err_tin');
+                const yr = document.getElementById('year_incorporated').value;
+                fieldErr('year_incorporated', !yr || yr < 1900 || yr > 2025, 'err_year_incorporated');
+                fieldErr('company_type', !document.getElementById('company_type').value, 'err_company_type');
+                const cats = document.querySelectorAll('input[name="biz_cat[]"]:checked');
+                const bizErr = document.getElementById('err_biz_cat');
+                if (cats.length === 0) {
+                    if (bizErr) bizErr.style.display = 'block';
+                    valid = false;
+                } else {
+                    if (bizErr) bizErr.style.display = 'none';
+                }
+                fieldErr('company_address', !document.getElementById('company_address').value.trim(), 'err_company_address');
+                fieldErr('state', !document.getElementById('state').value, 'err_state');
+            }
+
+            if (step === 2) {
+                fieldErr('contact_name', !document.getElementById('contact_name').value.trim(), 'err_contact_name');
+                fieldErr('designation', !document.getElementById('designation').value.trim(), 'err_designation');
+                fieldErr('phone', !document.getElementById('phone').value.trim(), 'err_phone');
+                const emailVal = document.getElementById('email').value.trim();
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+                fieldErr('email', !emailOk, 'err_email');
+            }
+
+            if (step === 3) {
+                const np = document.getElementById('num_projects').value;
+                fieldErr('num_projects', np === '' || np < 0, 'err_num_projects');
+                fieldErr('project_portfolio', !document.getElementById('project_portfolio').value.trim(), 'err_project_portfolio');
+                fieldErr('geo_coverage', !document.getElementById('geo_coverage').value.trim(), 'err_geo_coverage');
+            }
+
+            if (step === 4) {
+                fieldErr('cert_incorporation', !document.getElementById('cert_incorporation').files.length, 'err_cert_incorporation');
+                fieldErr('company_profile_doc', !document.getElementById('company_profile_doc').files.length, 'err_company_profile_doc');
+            }
+
+            if (step === 5) {
+                fieldErr('signatory_name', !document.getElementById('signatory_name').value.trim(), 'err_signatory_name');
+                fieldErr('submission_date', !document.getElementById('submission_date').value, 'err_submission_date');
+                const declChecked = document.getElementById('declaration_check').checked;
+                const declErr = document.getElementById('err_declaration');
+                if (!declChecked) {
+                    if (declErr) declErr.style.display = 'block';
+                    valid = false;
+                } else {
+                    if (declErr) declErr.style.display = 'none';
+                }
+            }
+
+            return valid;
+        }
+
+        function reaNavigate(dir) {
+            if (dir === 1) {
+                if (reaCurrentStep < reaTotalSteps) {
+                    if (!reaValidateStep(reaCurrentStep)) {
+                        reaShowToast('Please fill in all required fields before continuing.');
+                        return;
+                    }
+                    reaCurrentStep++;
+                    reaShowStep(reaCurrentStep);
+                } else {
+                    // Final submit
+                    reaSubmitForm();
+                }
+            } else {
+                if (reaCurrentStep > 1) {
+                    reaCurrentStep--;
+                    reaShowStep(reaCurrentStep);
+                }
+            }
+        }
+
+        function reaRenderReview() {
+            const container = document.getElementById('rea-review-content');
+            if (!container) return;
+
+            const groups = [
+                {
+                    title: 'Company Profile',
+                    fields: [
+                        ['Company Name', 'company_name'],
+                        ['CAC Registration Number', 'cac_number'],
+                        ['Tax Identification Number', 'tin'],
+                        ['Year of Incorporation', 'year_incorporated'],
+                        ['Company Type', 'company_type'],
+                        ['Company Address', 'company_address'],
+                        ['State', 'state'],
+                        ['Country', 'country'],
+                        ['Website', 'website'],
+                    ]
+                },
+                {
+                    title: 'Contact Person',
+                    fields: [
+                        ['Contact Name', 'contact_name'],
+                        ['Designation', 'designation'],
+                        ['Phone Number', 'phone'],
+                        ['Email Address', 'email'],
+                    ]
+                },
+                {
+                    title: 'Project Experience',
+                    fields: [
+                        ['Projects Completed', 'num_projects'],
+                        ['Largest Project (MW)', 'largest_project_mw'],
+                        ['Project Portfolio', 'project_portfolio'],
+                        ['Geographic Coverage', 'geo_coverage'],
+                        ['Client References', 'client_references'],
+                    ]
+                },
+                {
+                    title: 'Declaration',
+                    fields: [
+                        ['Authorized Signatory', 'signatory_name'],
+                        ['Submission Date', 'submission_date'],
+                    ]
+                }
+            ];
+
+            let html = '';
+
+            // Business categories
+            const cats = Array.from(document.querySelectorAll('input[name="biz_cat[]"]:checked')).map(c => c.value);
+
+            groups.forEach(group => {
+                html += `<div class="review-group"><div class="review-group-title">${group.title}</div>`;
+                group.fields.forEach(([label, id]) => {
+                    if (id === 'company_type') {
+                        // inject biz categories right after company type
+                    }
+                    const el = document.getElementById(id);
+                    const val = el ? el.value.trim() : '';
+                    html += `<div class="review-row"><span class="review-label">${label}</span><span class="review-val ${!val ? 'review-empty' : ''}">${val || '—'}</span></div>`;
+                    if (id === 'company_type' && cats.length) {
+                        html += `<div class="review-row"><span class="review-label">Business Categories</span><span class="review-val">${cats.join(', ')}</span></div>`;
+                    }
+                });
+                html += '</div>';
+            });
+
+            // Documents
+            html += `<div class="review-group"><div class="review-group-title">Documents</div>`;
+            const docs = [
+                ['cert_incorporation', 'Certificate of Incorporation'],
+                ['company_profile_doc', 'Company Profile'],
+                ['tech_proposal', 'Technical Proposal'],
+                ['portfolio_doc', 'Past Projects Portfolio'],
+                ['financial_doc', 'Financial Statements'],
+                ['tax_clearance', 'Tax Clearance'],
+                ['licenses_doc', 'Licenses / Certifications'],
+            ];
+            docs.forEach(([id, label]) => {
+                const inp = document.getElementById(id);
+                const fname = inp && inp.files.length ? inp.files[0].name : null;
+                html += `<div class="review-row"><span class="review-label">${label}</span><span class="review-val ${!fname ? 'review-empty' : ''}">${fname || '—'}</span></div>`;
+            });
+            html += '</div>';
+
+            container.innerHTML = html;
+        }
+
+        function reaSubmitForm() {
+            // Show loading state
+            const btnNext = document.getElementById('rea-btn-next');
+            if (btnNext) {
+                btnNext.disabled = true;
+                btnNext.innerHTML = 'Submitting...';
+            }
+
+            // In production: form.submit() or fetch/FormData
+            // For now, simulate success after short delay
+            setTimeout(() => {
+                const body = document.getElementById('rea-modal-body');
+                const ftr = document.querySelector('#rea-modal .modal-ftr');
+                const progress = document.querySelector('#rea-modal .progress-track');
+
+                // Generate reference number
+                const ref = 'REA-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+
+                if (body) {
+                    body.innerHTML = `
+                        <div class="success-wrap">
+                            <div class="success-circle">
+                                <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <h3>Application Submitted!</h3>
+                            <p>Thank you for registering with the Rural Electrification Agency. Your application has been received and is currently under review. You will be notified of your status within <strong>5–10 business days</strong>.</p>
+                            <div class="success-ref">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+                                Reference: ${ref}
+                            </div>
+                        </div>
+                    `;
+                }
+                if (ftr) ftr.style.display = 'none';
+                if (progress) progress.style.display = 'none';
+            }, 1200);
+        }
+
+        function reaShowToast(msg) {
+            const toast = document.getElementById('rea-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // Initialize modal step
+        reaShowStep(1);
+    </script>
+
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false
+        });
+
+        // Load components
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Line-by-Line Scroll Text Animation Logic
+            const targetElement = document.getElementById('about-rea-text');
+            if (targetElement) {
+                const text = targetElement.textContent.trim();
+                const words = text.split(/\s+/);
+                targetElement.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    targetElement.appendChild(span);
+                    targetElement.appendChild(document.createTextNode(' '));
+                });
+
+                function calculateLineDelays() {
+                    let currentLineY = -1;
+                    let lineIndex = -1;
+                    const spans = targetElement.querySelectorAll('span.scroll-text-effect');
+                    spans.forEach(span => {
+                        if (span.offsetTop > currentLineY + 5) {
+                            lineIndex++;
+                            currentLineY = span.offsetTop;
+                        }
+                        span.style.transitionDelay = `${lineIndex * 0.15}s`;
+                    });
+                }
+
+                setTimeout(calculateLineDelays, 150);
+                window.addEventListener('resize', calculateLineDelays);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                observer.observe(targetElement);
+            }
+
+            // Spotlight proximity hover logic
+            document.querySelectorAll('.spotlight-container').forEach(container => {
+                container.addEventListener('mousemove', e => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    container.style.setProperty('--mouse-x', `${x}px`);
+                    container.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

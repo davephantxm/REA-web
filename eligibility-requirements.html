@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Requirements</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Essential Animation Keyframes (imported from index.html) */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Ambient Geometric Pills Animation */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill"
+            style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s; animation-delay: 0s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -8deg; width: 300px; height: 80px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); bottom: 10%; left: 10%; animation-duration: 20s; animation-delay: -5s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 20deg; width: 350px; height: 90px; background: linear-gradient(135deg, rgba(0,100,56,0.12), transparent); top: 25%; right: 15%; animation-duration: 14s; animation-delay: -3s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -25deg; width: 250px; height: 60px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 5%; left: 35%; animation-duration: 16s; animation-delay: -7s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 35deg; width: 450px; height: 110px; background: linear-gradient(135deg, rgba(0,100,56,0.06), transparent); top: 50%; left: -10%; animation-duration: 19s; animation-delay: -1s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -10deg; width: 400px; height: 100px; background: linear-gradient(135deg, rgba(0,100,56,0.07), transparent); bottom: 20%; right: 30%; animation-duration: 17s; animation-delay: -4s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: 45deg; width: 200px; height: 50px; background: linear-gradient(135deg, rgba(0,100,56,0.15), transparent); top: 40%; right: 5%; animation-duration: 12s; animation-delay: -6s;">
+        </div>
+
+        <!-- Bottom Fade to blend securely -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Main Content (Hero Section styled after August Events) -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+
+        <!-- Massive Text -->
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full shadow-text"
+            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; font-size: min(12vw, 10rem); color: #000000; letter-spacing: -0.05em; margin-top: 15vw; text-shadow: 0px 4px 50px rgba(255,255,255,0.8);">
+            Eligibility Requirements
+        </h1>
+        <!-- Breadcrumb -->
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color: #006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a>Eligibility Requirements
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index: 10;">
+            <!-- Image 1: Scattered top-left -->
+            <div class="absolute" style="top: 29%; left: 8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 13vw; min-width: 100px; max-width: 180px; aspect-ratio: 4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Collage 1">
+                </div>
+            </div>
+
+            <!-- Image 2: Scattered mid center-left -->
+            <div class="absolute z-10" style="top: 5%; left: 35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 29vw; min-width: 240px; max-width: 450px; aspect-ratio: 4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Collage 2">
+                </div>
+            </div>
+
+            <!-- Image 3: Scattered right -->
+            <div class="absolute" style="top: 10%; right: 2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width: 15vw; min-width: 140px; max-width: 240px; aspect-ratio: 4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Collage 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Intro Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-12 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position: relative; z-index: 20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-gray-900 mb-6"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Eligibility for Participation in REA Programmes and Initiatives
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-2 rounded-full" style="background-color: #006438;"></div>
+
+            <div class="max-w-4xl mx-auto text-lg md:text-xl text-gray-900 leading-relaxed text-left space-y-6">
+                <p>
+                    The Rural Electrification Agency of Nigeria implements various programmes and initiatives aimed at
+                    expanding access to electricity across unserved and underserved communities in Nigeria.
+                </p>
+                <p>
+                    The eligibility requirements for REA programmes and initiatives vary and are provided in published
+                    advertisements. Applicants are advised to carefully review the requirements published for each
+                    programme before submitting an application.
+                </p>
+                <p>
+                    Participation in these programmes is open to qualified stakeholders including developers,
+                    contractors, investors, institutions, and other relevant entities.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Eligibility Guidance Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                General Eligibility Guidance
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light max-w-3xl mx-auto leading-relaxed">
+                Eligibility requirements for participation in REA programmes and initiatives are programme-specific and
+                are clearly outlined in the respective programme guidelines and application documents. While specific
+                criteria differ across programmes, applicants are generally assessed based on the following:
+            </p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 py-6 gap-x-0 gap-y-0">
+
+            <!-- Card 1: Legal & Corporate Requirements -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-4 text-gray-900 group-hover:translate-x-2 transition-transform duration-200">
+                    Legal & Corporate Requirements
+                </div>
+                <ul class="text-base text-gray-800 leading-relaxed space-y-2 list-disc ml-5">
+                    <li>Valid company registration (CAC or equivalent)</li>
+                    <li>Tax Identification Number (TIN)/Tax Clearance</li>
+                    <li>Relevant licenses and certifications</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Technical Capacity -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l5.654-4.655m5.65-5.65 3.32-3.32a1.5 1.5 0 0 0-2.122-2.12l-3.32 3.32" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-4 text-gray-900 group-hover:translate-x-2 transition-transform duration-200">
+                    Technical Capacity
+                </div>
+                <ul class="text-base text-gray-800 leading-relaxed space-y-2 list-disc ml-5">
+                    <li>Demonstrated experience in energy or infrastructure projects</li>
+                    <li>Availability of qualified technical personnel</li>
+                    <li>Proven track record of similar projects</li>
+                    <li>Possession/lease of relevant equipment</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Financial Capacity -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V4.22c0-.756-.728-1.296-1.453-1.096a59.769 59.769 0 0 1-15.797 2.101c-.727.198-1.453-.342-1.453-1.096v13.52c0 .756.728 1.296 1.453 1.096Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-4 text-gray-900 group-hover:translate-x-2 transition-transform duration-200">
+                    Financial Capacity
+                </div>
+                <ul class="text-base text-gray-800 leading-relaxed space-y-2 list-disc ml-5">
+                    <li>Evidence of financial capability</li>
+                    <li>Access to funding or co-financing arrangements</li>
+                    <li>Bank references or financial statements</li>
+                </ul>
+            </div>
+
+            <!-- Card 4: Regulatory Compliance -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div class="mb-4 text-gray-400 group-hover:text-green-700 transition-colors duration-200">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <div
+                    class="text-xl font-bold mb-4 text-gray-900 group-hover:translate-x-2 transition-transform duration-200">
+                    Regulatory Compliance
+                </div>
+                <ul class="text-base text-gray-800 leading-relaxed space-y-2 list-disc ml-5">
+                    <li>Compliance with Nigerian regulations (including relevant sector guidelines)</li>
+                    <li>Environmental and social safeguards</li>
+                    <li>Adherence to programme-specific standards</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Where to Find Section -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 py-16 mb-4 relative z-20" data-aos="fade-up" data-aos-duration="900">
+        <!-- Section header -->
+        <div class="text-center mb-4">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-gray-900 mb-4"
+                style="font-family: 'SuisseInt', 'Unbounded', sans-serif; letter-spacing: -0.04em;">
+                Where to Find Eligibility Requirements
+            </h2>
+            <div class="w-20 h-1 mb-10 mx-auto mt-6 rounded-full" style="background-color: #006438;"></div>
+            <p class="text-xl text-gray-900 font-light font-bold max-w-2xl mx-auto">Eligibility criteria are published
+                through:</p>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 py-6 gap-x-0 gap-y-0">
+
+            <!-- Card 1 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Programme-specific pages on the REA website
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Official advertisements and notices
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-r lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    Procurement and application announcements
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="wsr-feature group relative flex flex-col py-10 lg:border-b border-gray-200 px-10 transition-all duration-200 cursor-default"
+                style="--accent: #006438;">
+                <div class="wsr-bar absolute left-0 inset-y-0 w-1 rounded-tr-full rounded-br-full bg-gray-200 transition-all duration-200 origin-center"
+                    style="height: 1.5rem; top: 50%; transform: translateY(-50%);"></div>
+                <div
+                    class="text-xl font-bold mb-2 text-gray-800 group-hover:translate-x-2 transition-transform duration-200">
+                    REA social media platforms and National Dailies and Federal Tenders Journal
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .wsr-feature:hover .wsr-bar {
+            height: 2rem;
+            background-color: #006438;
+        }
+
+        .wsr-feature .wsr-bar {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            border-radius: 0 9999px 9999px 0;
+            background-color: #e5e7eb;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: height 0.2s ease, background-color 0.2s ease;
+            height: 1.5rem;
+        }
+    </style>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false
+        });
+
+        // Load components
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Line-by-Line Scroll Text Animation Logic
+            const targetElement = document.getElementById('about-rea-text');
+            if (targetElement) {
+                const text = targetElement.textContent.trim();
+                const words = text.split(/\s+/);
+                targetElement.innerHTML = '';
+                words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    targetElement.appendChild(span);
+                    targetElement.appendChild(document.createTextNode(' '));
+                });
+
+                function calculateLineDelays() {
+                    let currentLineY = -1;
+                    let lineIndex = -1;
+                    const spans = targetElement.querySelectorAll('span.scroll-text-effect');
+                    spans.forEach(span => {
+                        if (span.offsetTop > currentLineY + 5) {
+                            lineIndex++;
+                            currentLineY = span.offsetTop;
+                        }
+                        span.style.transitionDelay = `${lineIndex * 0.15}s`;
+                    });
+                }
+
+                setTimeout(calculateLineDelays, 150);
+                window.addEventListener('resize', calculateLineDelays);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                observer.observe(targetElement);
+            }
+
+            // Spotlight proximity hover logic
+            document.querySelectorAll('.spotlight-container').forEach(container => {
+                container.addEventListener('mousemove', e => {
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    container.style.setProperty('--mouse-x', `${x}px`);
+                    container.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

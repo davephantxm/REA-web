@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Electrification Agency (REA)</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+           WRAPPER: 
+           1. min-height: 100vh ensures it fills the screen at minimum.
+           2. padding-top: 100px pushes the image down so the fixed header doesn't cover it.
+        */
+        .full-page-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f5; /* Light grey background */
+            
+            /* CRITICAL: Space for the fixed header */
+            padding-top: 100px; 
+            padding-bottom: 40px;
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 
+           IMAGE STYLING:
+        */
+        .full-page-wrapper img {
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 
+           DESKTOP VIEW:
+           Fit the image within the viewport height so the user sees the whole chart at once.
+        */
+        @media (min-width: 769px) {
+            .full-page-wrapper img {
+                max-width: 100%;
+                /* Subtract header padding + footer space to fit screen without scrolling */
+                max-height: calc(100vh - 140px); 
+                width: auto;
+                object-fit: contain;
+            }
+        }
+
+        /* 
+           MOBILE VIEW:
+           Don't squash the chart. Let it be full width and scrollable.
+           This allows the text on the chart to remain readable.
+        */
+        @media (max-width: 768px) {
+            .full-page-wrapper {
+                padding-top: 100px; /* Ensure header doesn't cover top */
+                align-items: flex-start; /* Start from top */
+                height: auto; /* Allow scrolling */
+            }
+            
+            .full-page-wrapper img {
+                width: 100%;
+                height: auto; /* Natural height */
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900">
+    
+    <!-- Header Component -->
+    <div id="header"></div>
+    
+    <!-- Implementation -->
+    <div class="full-page-wrapper">
+        <img 
+            src="assets/REA ORGANIZATIONAL STRUCTURE.jpg" 
+            alt="REA Organizational Structure"
+        >
+    </div>
+
+    <!-- Footer Component -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script>
+        // Ensure the header loads with the correct path
+        if(typeof loadHeader === 'function') {
+            loadHeader('./'); 
+        };
+        if(typeof loadStickyFooter() === 'function') {
+           loadStickyFooter('./'); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD/CEO's Office - Rural Electrification Agency (REA)</title>
+    <meta name="description" content="Explore the specialized units of the Rural Electrification Agency (REA) of Nigeria.">
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to   { transform: translateY(0);     opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+        .animate-slide-down { animation: slideDown 0.8s ease-out forwards; }
+        .animate-fade-in    { opacity: 0; animation: fadeIn 1s ease-out forwards; }
+
+        /* Word-by-word scroll reveal */
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Pills */
+        @keyframes float-pill {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Unit Cards & Modal ─────────────────────────────────── */
+        .unit-card {
+            border-radius: 12px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .unit-card:hover {
+            background: #f3f4f6;
+            box-shadow: 0 8px 32px rgba(0,100,56,0.12);
+            transform: translateY(-2px);
+        }
+        .unit-card-icon {
+            width: 100%;
+            height: 13rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+        }
+        .unit-card-icon svg { width: 5.5rem; height: 5.5rem; color: #006438; }
+        .unit-card-body {
+            padding: 1rem 1.25rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+        }
+        .unit-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.35;
+        }
+        .unit-plus-btn {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.5rem;
+            background: #e5e7eb;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .unit-plus-btn:hover { background: #d1d5db; }
+        .unit-plus-btn svg { width: 1.1rem; height: 1.1rem; }
+
+        /* Overlay */
+        .unit-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #b8d4c8 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1);
+            overflow-y: auto;
+        }
+        .unit-overlay.open { opacity: 1; pointer-events: all; }
+        .unit-modal-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(40px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+            margin-bottom: 2rem;
+        }
+        .unit-overlay.open .unit-modal-card { transform: translateY(0) scale(1); opacity: 1; }
+        .unit-modal-icon-band {
+            width: 100%;
+            padding: 2.5rem 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+            border-radius: 24px 24px 0 0;
+        }
+        .unit-modal-icon-band svg { width: 6rem; height: 6rem; color: #006438; }
+        .unit-modal-body { padding: 1.75rem 2.5rem 2.5rem; }
+        .unit-modal-headed {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #006438;
+            margin-bottom: 0.5rem;
+        }
+        .unit-modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .unit-modal-desc {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .unit-modal-resp-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        .unit-modal-resp-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .unit-modal-resp-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            color: #374151;
+            font-size: 0.95rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            line-height: 1.5;
+        }
+        .unit-modal-resp-list li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #006438;
+            flex-shrink: 0;
+            margin-top: 0.45rem;
+        }
+        .unit-close-btn {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            width: 2.5rem; height: 2.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            line-height: 1;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .unit-close-btn:hover { background: #e5e7eb; }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        <div class="elegant-pill" style="rotate:12deg;width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:15%;left:-5%;animation-duration:15s;"></div>
+        <div class="elegant-pill" style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;"></div>
+        <div class="elegant-pill" style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;"></div>
+        <div class="elegant-pill" style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,0.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;"></div>
+        <div class="elegant-pill" style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;"></div>
+        <div class="elegant-pill" style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,0.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;"></div>
+        <div class="elegant-pill" style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,0.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;"></div>
+        <div class="elegant-pill" style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,0.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full"
+            style="font-family:'SuisseInt','Unbounded',sans-serif;font-size:min(10vw,8rem);color:#000000;letter-spacing:-0.05em;margin-top:10vw;text-shadow:0px 4px 50px rgba(255,255,255,0.8);">
+            MD/CEO's Office
+        </h1>
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color:#006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a> MD/CEO's Office
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index:10;">
+            <div class="absolute" style="top:29%;left:8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:13vw;min-width:100px;max-width:180px;aspect-ratio:4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Units 1">
+                </div>
+            </div>
+            <div class="absolute z-10" style="top:5%;left:35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:29vw;min-width:240px;max-width:450px;aspect-ratio:4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Units 2">
+                </div>
+            </div>
+            <div class="absolute" style="top:10%;right:2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:15vw;min-width:140px;max-width:240px;aspect-ratio:4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Units 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Intro Writeup -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-4 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position:relative;z-index:20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <p id="unit-intro-text"
+                class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-relaxed">
+                The Office of the Managing Director (MD) provides strategic leadership and oversight for the Rural Electrification Agency (REA).
+                Supporting the MD are key departments and units responsible for legal compliance, procurement, internal control, stakeholder 
+                service delivery, and institutional integrity.
+                These units ensure that the Agency operates efficiently, transparently, and in line with government regulations and best practices.
+
+            </p>
+        </div>
+    </section>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: false });</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Parallax
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Word-by-word blur-fade scroll reveal
+            const introEl = document.getElementById('unit-intro-text');
+            if (introEl) {
+                const words = introEl.textContent.trim().split(/\s+/);
+                introEl.innerHTML = '';
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    introEl.appendChild(span);
+                    introEl.appendChild(document.createTextNode(' '));
+                });
+                function calcDelays() {
+                    let curY = -1, lineIdx = -1;
+                    introEl.querySelectorAll('span.scroll-text-effect').forEach(sp => {
+                        if (sp.offsetTop > curY + 5) { lineIdx++; curY = sp.offsetTop; }
+                        sp.style.transitionDelay = `${lineIdx * 0.15}s`;
+                    });
+                }
+                setTimeout(calcDelays, 150);
+                window.addEventListener('resize', calcDelays);
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                        else entry.target.classList.remove('is-visible');
+                    });
+                }, { threshold: 0.2 });
+                obs.observe(introEl);
+            }
+        });
+    </script>
+
+</body>
+</html>

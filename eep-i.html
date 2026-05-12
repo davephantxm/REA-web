@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEP Phase I - Energizing Education Programme</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+         .eep-green-border {
+            border-left: 8px solid #006438; /* primary-green */
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 overflow-x-hidden">
+    <div id="header"></div>
+    <!-- Hero Section -->
+    <section class="relative w-full bg-white rounded-3xl overflow-hidden mx-2 mt-1 shadow-2xl flex items-center justify-start h-full" style="min-height:80vh;" data-aos="fade-in">
+        <!-- Background Image with dark overlay -->
+        <img src="assets/eep-I.jpg" alt="ABTU PV panels Arial view" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        <!-- Fake cut-out: white rounded rectangle at bottom right -->
+        <div class="absolute bottom-0 right-0 z-20 p-4 md:p-8" data-aos="fade-left" data-aos-delay="300">
+            <div class="bg-white rounded-2xl min-w-[320px] md:min-w-[400px] min-h-[120px] md:min-h-[140px] shadow-2xl"></div>
+        </div>
+        <!-- Centered Headline and Subtext on the left -->
+        <div class="relative z-30 w-full max-w-6xl mx-auto h-full flex">
+            <div class="flex flex-col justify-center h-full w-full md:w-2/3 pl-2 md:pl-8">
+                <div class="relative">
+                    <div class="relative container mx-auto px-4 z-10 flex items-center h-full">
+                        <div class="max-w-2xl p-6 rounded-lg bg-black bg-opacity-40 border-l-8 border-primary-green" data-aos="fade-right">
+                            <h1 class="text-white text-4xl md:text-6xl font-bold mb-4 font-['Unbounded',_sans-serif]">Energizing Education Programme <br/>Phase I</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- KPI Card in the white cut-out area -->
+        <div class="absolute bottom-0 right-0 z-40 p-4 md:p-2" data-aos="zoom-in" data-aos-delay="400">
+            <div class="bg-white rounded-2xl p-3 sm:p-6 flex flex-row gap-3 sm:gap-6 shadow-2xl border border-white/40 min-w-[280px] sm:min-w-[320px] md:min-w-[400px]">
+                <div class="flex flex-col items-center">
+                    <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green" data-aos="zoom-in" data-aos-delay="500">7</span>
+                    <span class="text-xs sm:text-sm text-gray-700 mt-1">Federal Universities</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green" data-aos="zoom-in" data-aos-delay="600">2</span>
+                    <span class="text-xs sm:text-sm text-gray-700 mt-1">University Teaching Hospitals</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green" data-aos="zoom-in" data-aos-delay="700">5</span>
+                    <span class="text-xs sm:text-sm text-gray-700 mt-1">Geopolitical Zones</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main class="pt-32 pb-16 min-h-screen">
+        <!-- About Section -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-12 bg-white rounded-3xl shadow-xl mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold text-primary-green mb-6 text-center md:text-left px-4">EEP Phase I</h1>
+                    <p class="text-lg md:text-xl text-gray-800 leading-7 px-4 py-2 text-justify">
+                        Access to constant power supply in educational institutions and healthcare facilities in Nigeria has been identified as a major challenge as well as a barrier to effective learning, institutional operations, student residency and access to quality healthcare. <br>
+                        Considering the role of arguably the most important sectors in driving socio-economic development in Nigeria (i.e. Education and Health), the Federal Ministry of Power through the Rural Electrification Agency (REA), resolved to embark on viable projects to ensure the availability of reliable, sustainable and affordable power to Federal Universities and University Teaching Hospitals across the country. <br>
+                        In view of the foregoing, the 'Energizing Education Programme' (EEP), an Initiative of the Federal Government of Nigeria (FGN), was approved by His Excellency, President Muhammadu Buhari, in 2016, with an aim to provide reliable, affordable and sustainable power to thirty-seven (37) Federal Universities and seven (7) Teaching Hospitals within Nigeria.
+                        The EEP Phase I will see to the implementation of this initiative in seven (7) Federal Universities and two (2) University Teaching Hospitals, across 5 geopolitical zones. <br> The EEP Phase I beneficiary institutions are as follows:
+                    </p>
+                </div>
+                <div class="md:w-1/2 mt-8 md:mt-0 flex justify-center" data-aos="fade-left">
+                    <!-- Optional Image or Illustration for About Section -->
+                    <img src="assets/EEP I About.png" alt="EEP Phase I About" class="w-full h-auto object-contain" />
+                </div>
+            </div>
+        </section>
+        <!-- List of Universities Section -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">ABUBAKAR TAFAWA BALEWA UNIVERSITY &<br> TEACHING HOSPITAL</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">Bauchi State</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">NORTH EAST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">3.0 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-1" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-1" src="assets/EEP_Phase_I_Unis/ATBU/1.JPG" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-1" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-1" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/1.JPG" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/2.JPG" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/4.jpg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/5.JPG" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-1 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/ATBU/6.JPG" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- University Section 2 -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">BAYERO UNIVERSITY</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">Kano</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">NORTH WEST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">3.0 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-2" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-2" src="assets/EEP_Phase_I_Unis/Bayero_Uni/1.JPG" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-2" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-2" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/1.JPG" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/2.JPG" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/4.JPG" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/5.jpeg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-2 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/Bayero_Uni/6.jpg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- University Section 3 -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">UNIVERSITY OF AGRICULTURE, <br> MAKURDI</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">BENUE STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">NORTH CENTRAL</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">7.0 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-3" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-3" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/1.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-3" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-3" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/1.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/2.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/4.jpg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/5.jpg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-3 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/UNI_OF_AGRICULTURE_Makurdi/6.jpg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- University Section 4 -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">FEDERAL UNIVERSITY OF PETROLEUM RESOURCES <br> EFFURUN</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">DELTA STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOUTH SOUTH</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">12 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-4" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-4" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/1.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-4" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-4" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/1.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/2.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/4.jpg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/5.jpg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-4 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_OF_PETROLEUM_RESOURCES/6.jpg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- University Section 5 -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">FEDERAL UNIVERSITY NDUFU-ALIKE <br> IKWO</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">EBONYI STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOUTH EAST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">3.0 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-5" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-5" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/1.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-5" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-5" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/1.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/2.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/4.jpeg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/5.jpeg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-5 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/FEDERAL_UNI_NDUFU-ALIKE/6.jpg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- University Section 6 -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">NAMADI AZIKIWE UNIVERSITY <br> AWKA</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">ANAMBRA STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOUTH EAST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">1.5 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-6" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-6" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/1.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-6" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-6" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/1.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/2.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/4.jpg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/5.jpg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-6 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/NAMADI_AZIKIWE_UNIVERSITY/6.jpeg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+            <!-- University Section 7
+                 <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <-- Left: Info -->
+                <!-- <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">OBAFEMI AWOLOWO UNIVERSITY & <br> TEACHING HOSPITAL, ILE-IFE</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OSUN STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOUTH WEST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">2.5 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- Right: Carousel
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full"> -->
+                        <!-- Main Carousel Image
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-7" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-7" src="assets/EEP_Phase_II_Unis/NDA/01.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-7" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div> -->
+                        <!-- Thumbnails
+                        <div id="carousel-thumbs-7" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/01.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/02.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/03.JPG" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/04.JPG" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/05.JPG" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/06.JPG" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div> -->
+                    <!-- </div>
+                </div>
+            </div>
+            </section> -->
+
+        <!-- <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                Left: Info -->
+                <!-- <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">UNIVERSITY OF LAGOS</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">LAGOS STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOUTH WEST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">2.5 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- Right: Carousel
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full"> -->
+                        <!-- Main Carousel Image
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-7" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-7" src="assets/EEP_Phase_II_Unis/NDA/01.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-7" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div> -->
+                        <!-- Thumbnails
+                        <div id="carousel-thumbs-7" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/01.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/02.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/03.JPG" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/04.JPG" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/05.JPG" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_II_Unis/NDA/06.JPG" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div> -->
+                    <!-- </div>
+                </div>
+            </div>
+        </section> -->
+        <section class="max-w-7xl mx-auto px-2 md:px-8 py-6 mb-12 overflow-x-hidden" data-aos="fade-up">
+            <div class="grid md:grid-cols-2 md:grid-rows-[auto_auto] gap-4 items-start overflow-hidden">
+                <!-- Left: Info -->
+                <div class="md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3 flex flex-col justify-between overflow-hidden" data-aos="fade-right">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-green mb-6">USMANU DANFODIYO UNIVERSITY</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">State</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">SOKOTO STATE</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Region</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">NORTH WEST</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Capacity</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">2.5 MW</span>
+                        </div>
+                        <div class="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col items-start justify-center shadow-sm">
+                            <span class="text-xs text-gray-400 font-semibold mb-1">Status</span>
+                            <span class="text-base sm:text-lg font-bold text-gray-800">OPERATIONAL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Carousel -->
+                <div class="flex-1 flex flex-col items-center justify-center overflow-hidden" data-aos="fade-left">
+                    <div class="flex-1 flex flex-col items-center w-full">
+                        <!-- Main Carousel Image -->
+                        <div class="relative w-full aspect-w-4 aspect-h-3 flex items-center justify-center overflow-hidden bg-gray-100 rounded-2xl" data-aos="zoom-in">
+                            <button id="carousel-prev-7" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <img id="carousel-main-7" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/1.jpg" alt="University Carousel" class="w-full h-full object-cover border-4 border-primary-green shadow-lg transition-all duration-300 rounded-2xl" loading="lazy" />
+                            <button id="carousel-next-7" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-primary-green text-primary-green hover:text-white rounded-full p-2 shadow transition-colors z-10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <!-- Thumbnails -->
+                        <div id="carousel-thumbs-7" class="flex gap-2 mt-4 w-full justify-center" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-primary-green cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/1.jpg" alt="thumb1" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/2.jpg" alt="thumb2" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/3.jpg" alt="thumb3" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/4.jpg" alt="thumb4" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/5.jpg" alt="thumb5" loading="lazy" />
+                            </div>
+                            <div class="relative w-14 h-14 bg-gray-100 rounded-xl overflow-hidden">
+                                <img class="carousel-thumb-7 absolute inset-0 w-full h-full object-cover border-2 border-transparent cursor-pointer transition-all duration-200 rounded-xl" src="assets/EEP_Phase_I_Unis/USMANU_DANFODIYO_UNI/6.jpg" alt="thumb6" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    <div id="footer"></div>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHeader();
+            loadFooter();
+            // Initialize carousels for each university section
+            initCarousel(1);
+            initCarousel(2);
+            initCarousel(3);
+            initCarousel(4);
+            initCarousel(5);
+            initCarousel(6);
+            initCarousel(7);
+        });
+
+        function initCarousel(carouselId) {
+            // Dynamically get images from the thumbnail elements
+            const thumbsContainer = document.getElementById(`carousel-thumbs-${carouselId}`);
+            // Check if thumbsContainer exists before proceeding
+            if (!thumbsContainer) {
+                console.error(`Thumbnail container not found for carousel ID ${carouselId}`);
+                return; // Exit the function if container is not found
+            }
+            const thumbs = thumbsContainer.querySelectorAll(`.carousel-thumb-${carouselId}`);
+            const carouselImages = Array.from(thumbs).map(thumb => thumb.src); // Get src from existing thumbnail images
+
+            let carouselIndex = 0;
+            const mainImg = document.getElementById(`carousel-main-${carouselId}`);
+            const prevButton = document.getElementById(`carousel-prev-${carouselId}`);
+            const nextButton = document.getElementById(`carousel-next-${carouselId}`);
+
+            // Function to update the main image and thumbnail borders
+            function updateCarousel(idx) {
+                carouselIndex = (idx + carouselImages.length) % carouselImages.length; // Ensure index wraps around
+                mainImg.src = carouselImages[carouselIndex];
+                thumbs.forEach((thumb, i) => {
+                    thumb.classList.toggle('border-primary-green', i === carouselIndex);
+                    thumb.classList.toggle('border-transparent', i !== carouselIndex);
+                });
+            }
+
+            // Event listeners for navigation buttons
+            prevButton.onclick = () => {
+                updateCarousel(carouselIndex - 1);
+            };
+
+            nextButton.onclick = () => {
+                updateCarousel(carouselIndex + 1);
+            };
+
+            // Event listeners for thumbnails
+            thumbs.forEach((thumb, i) => {
+                thumb.onclick = () => updateCarousel(i);
+            });
+
+            // Initialize the carousel to show the first image
+            updateCarousel(0);
+
+            // Hide navigation buttons if there\'s only one image
+            if (carouselImages.length <= 1) {
+                prevButton.style.display = 'none';
+                nextButton.style.display = 'none';
+                // Optionally hide the thumbnail container as well if no thumbnails are needed
+                thumbsContainer.style.display = 'none';
+            }
+        }
+
+        AOS.init({
+            duration: 800, // Animation duration
+            once: false // Whether animation should happen only once - while scrolling down
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects & Programmes Process Flowchart – REA</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Unbounded', sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #ffffff;
+            background-color: #006438;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(0, 100, 56, 0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary:hover {
+            background-color: #004d2b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 100, 56, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #006438;
+            background-color: transparent;
+            border: 2px solid #006438;
+            padding: 10px 26px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-outline:hover {
+            background-color: #006438;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 100, 56, 0.3);
+        }
+
+        /* Ambient Geometric Pills Animation */
+        @keyframes float-pill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <!-- Main blur gradient -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl">
+        </div>
+        <!-- Elegant Floating Pills -->
+        <div class="elegant-pill"
+            style="rotate: 12deg; width: 600px; height: 140px; background: linear-gradient(135deg, rgba(0,100,56,0.1), transparent); top: 15%; left: -5%; animation-duration: 15s;">
+        </div>
+        <div class="elegant-pill"
+            style="rotate: -15deg; width: 500px; height: 120px; background: linear-gradient(135deg, rgba(0,100,56,0.08), transparent); top: 75%; right: 0%; animation-duration: 18s; animation-delay: -2s;">
+        </div>
+    </div>
+
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- Main Content -->
+    <main class="relative min-h-[40vh] w-full flex flex-col items-center justify-center pt-32 pb-8 overflow-hidden">
+        <!-- Massive Text -->
+        <h1 class="relative z-30 font-medium leading-tight text-center w-full px-4"
+            style="font-family: 'SuisseInt', 'Unbounded', sans-serif; font-size: min(8vw, 4rem); color: #000000; letter-spacing: -0.05em;"
+            data-aos="fade-up">
+            Process Flowcharts
+        </h1>
+        <div class="w-20 h-1 mt-6 mb-4 rounded-full" style="background-color: #006438;" data-aos="fade-up"
+            data-aos-delay="100"></div>
+        <!-- Breadcrumb -->
+        <div class="relative z-20 text-lg md:text-xl font-light tracking-tight pointer-events-auto mt-4"
+            style="color: #006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors hover:text-[#006438]">Home</a> / Projects &
+            Programmes Process Flowchart
+        </div>
+    </main>
+
+    <!-- Cards Section -->
+    <section class="max-w-6xl mx-auto px-4 md:px-8 py-12 mb-24 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <!-- Card 1: REA PROJECTS IMPLEMENTATION WORK FLOW CHART -->
+            <div class="bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden group flex flex-col h-full"
+                data-aos="fade-up" data-aos-delay="100">
+                <div class="h-56 bg-[#006438] flex items-center justify-center p-6 relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 opacity-20 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover">
+                    </div>
+                    <svg class="w-20 h-20 relative z-10 group-hover:scale-110 transition-transform duration-500"
+                        fill="none" stroke="#006438" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="p-8 md:p-10 flex flex-col flex-grow items-center text-center">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 tracking-tight leading-snug">REA
+                        Projects Implementation Work Flow Chart</h3>
+                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">A comprehensive guide outlining the
+                        step-by-step process for implementing REA projects.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mt-auto w-full justify-center">
+                        <a href="REA-PROJECTS-IMPLEMENTATION-WORK-FLOW-CHART.pdf" target="_blank"
+                            class="btn-outline w-full sm:w-auto">View Online</a>
+                        <a href="REA-PROJECTS-IMPLEMENTATION-WORK-FLOW-CHART.pdf" download
+                            class="btn-primary w-full sm:w-auto">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: DARES Programmes Flowchart -->
+            <div class="bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden group flex flex-col h-full"
+                data-aos="fade-up" data-aos-delay="200">
+                <div class="h-56 bg-[#006438] flex items-center justify-center p-6 relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 opacity-20 bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/sub-grid_hnhyvi.png')] bg-cover">
+                    </div>
+                    <svg class="w-20 h-20 relative z-10 group-hover:scale-110 transition-transform duration-500"
+                        fill="none" stroke="#006438" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="p-8 md:p-10 flex flex-col flex-grow items-center text-center">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 tracking-tight leading-snug">DARES
+                        Programmes Flowchart</h3>
+                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">Detailed workflow for the
+                        Distributed Access through Renewable Energy Scale-up (DARES).</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mt-auto w-full justify-center">
+                        <a href="DARES-Programmes-Flowchart.pdf" target="_blank"
+                            class="btn-outline w-full sm:w-auto">View Online</a>
+                        <a href="DARES-Programmes-Flowchart.pdf" download class="btn-primary w-full sm:w-auto">Download
+                            PDF</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: false
+        });
+
+        // Load components
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+        });
+    </script>
+</body>
+
+</html>

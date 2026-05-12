@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - Rural Electrification Agency (REA)</title>
+    <meta name="description" content="Explore the specialized departments of the Rural Electrification Agency (REA) of Nigeria.">
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Merriweather+Sans:ital,wght@1,300&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to   { transform: translateY(0);     opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+        .animate-slide-down { animation: slideDown 0.8s ease-out forwards; }
+        .animate-fade-in    { opacity: 0; animation: fadeIn 1s ease-out forwards; }
+
+        /* Word-by-word scroll reveal */
+        .scroll-text-effect {
+            filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: filter 0.8s linear, opacity 0.8s linear, transform 0.8s linear;
+        }
+        .is-visible .scroll-text-effect {
+            filter: blur(0px);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ambient Floating Pills */
+        @keyframes float-pill {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(30px); }
+        }
+        .elegant-pill {
+            position: absolute;
+            border-radius: 9999px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 100, 56, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 100, 56, 0.05);
+            animation: float-pill 12s infinite ease-in-out;
+        }
+        .elegant-pill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 100, 56, 0.15), transparent 70%);
+        }
+
+        /* ── Dept Cards & Modal ──────────────────────────────────── */
+        .dept-card {
+            border-radius: 12px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .dept-card:hover {
+            background: #f3f4f6;
+            box-shadow: 0 8px 32px rgba(0,100,56,0.12);
+            transform: translateY(-2px);
+        }
+        .dept-card-icon {
+            width: 100%;
+            height: 11rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+        }
+        .dept-card-icon svg { width: 5rem; height: 5rem; color: #006438; }
+        .dept-card-body {
+            padding: 1rem 1.25rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+        }
+        .dept-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.35;
+        }
+        .dept-plus-btn {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.5rem;
+            background: #e5e7eb;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .dept-plus-btn:hover { background: #d1d5db; }
+        .dept-plus-btn svg { width: 1.1rem; height: 1.1rem; }
+
+        /* Overlay */
+        .dept-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            background: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #b8d4c8 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1);
+            overflow-y: auto;
+        }
+        .dept-overlay.open { opacity: 1; pointer-events: all; }
+        .dept-modal-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(40px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+            margin-bottom: 2rem;
+        }
+        .dept-overlay.open .dept-modal-card { transform: translateY(0) scale(1); opacity: 1; }
+        .dept-modal-icon-band {
+            width: 100%;
+            padding: 2.5rem 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,100,56,0.08) 0%, rgba(0,100,56,0.02) 100%);
+            border-radius: 24px 24px 0 0;
+        }
+        .dept-modal-icon-band svg { width: 6rem; height: 6rem; color: #006438; }
+        .dept-modal-body { padding: 1.75rem 2.5rem 2.5rem; }
+        .dept-modal-title { font-size: 2rem; font-weight: 700; color: #111827; line-height: 1.2; margin-bottom: 1rem; }
+        .dept-modal-desc { color: #4b5563; font-size: 1rem; line-height: 1.75; }
+        .dept-close-btn {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            width: 2.5rem; height: 2.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            line-height: 1;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .dept-close-btn:hover { background: #e5e7eb; }
+    </style>
+</head>
+
+<body class="font-sans rounded-t-3xl overflow-x-hidden bg-white">
+
+    <!-- Animated Geometric Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#006438]/[0.05] via-transparent to-[#006438]/[0.02] blur-3xl"></div>
+        <div class="elegant-pill" style="rotate: 12deg; width:600px;height:140px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:15%;left:-5%;animation-duration:15s;"></div>
+        <div class="elegant-pill" style="rotate:-15deg;width:500px;height:120px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);top:75%;right:0%;animation-duration:18s;animation-delay:-2s;"></div>
+        <div class="elegant-pill" style="rotate:-8deg;width:300px;height:80px;background:linear-gradient(135deg,rgba(0,100,56,0.08),transparent);bottom:10%;left:10%;animation-duration:20s;animation-delay:-5s;"></div>
+        <div class="elegant-pill" style="rotate:20deg;width:350px;height:90px;background:linear-gradient(135deg,rgba(0,100,56,0.12),transparent);top:25%;right:15%;animation-duration:14s;animation-delay:-3s;"></div>
+        <div class="elegant-pill" style="rotate:-25deg;width:250px;height:60px;background:linear-gradient(135deg,rgba(0,100,56,0.1),transparent);top:5%;left:35%;animation-duration:16s;animation-delay:-7s;"></div>
+        <div class="elegant-pill" style="rotate:35deg;width:450px;height:110px;background:linear-gradient(135deg,rgba(0,100,56,0.06),transparent);top:50%;left:-10%;animation-duration:19s;animation-delay:-1s;"></div>
+        <div class="elegant-pill" style="rotate:-10deg;width:400px;height:100px;background:linear-gradient(135deg,rgba(0,100,56,0.07),transparent);bottom:20%;right:30%;animation-duration:17s;animation-delay:-4s;"></div>
+        <div class="elegant-pill" style="rotate:45deg;width:200px;height:50px;background:linear-gradient(135deg,rgba(0,100,56,0.15),transparent);top:40%;right:5%;animation-duration:12s;animation-delay:-6s;"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/20 pointer-events-none"></div>
+    </div>
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <main class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h1 class="parallax-text relative z-30 font-medium leading-none text-center w-full"
+            style="font-family:'SuisseInt','Unbounded',sans-serif;font-size:min(17vw,13rem);color:#000000;letter-spacing:-0.05em;margin-top:10vw;text-shadow:0px 4px 50px rgba(255,255,255,0.8);">
+            Departments
+        </h1>
+        <div class="relative z-20 text-lg md:text-2xl font-light tracking-tight pointer-events-auto mt-6"
+            style="color:#006438;" data-aos="fade-up" data-aos-delay="200">
+            <a href="index.html" class="text-gray-900 transition-colors" onmouseover="this.style.color='#006438'"
+                onmouseout="this.style.color=''">Home /</a> Departments
+        </div>
+
+        <!-- Floating Images Collage -->
+        <div class="absolute inset-0 pointer-events-none w-full h-full max-w-7xl mx-auto" style="z-index:10;">
+            <div class="absolute" style="top:29%;left:8%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:13vw;min-width:100px;max-width:180px;aspect-ratio:4/5;" data-speed="0.15"
+                    data-aos="zoom-in" data-aos-delay="300" data-aos-duration="1500">
+                    <img src="assets/01.JPG" class="w-full h-full object-cover" alt="REA Departments 1">
+                </div>
+            </div>
+            <div class="absolute z-10" style="top:5%;left:35%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:29vw;min-width:240px;max-width:450px;aspect-ratio:4/5;" data-speed="-0.1"
+                    data-aos="zoom-in" data-aos-duration="1500">
+                    <img src="assets/02.JPG" class="w-full h-full object-cover" alt="REA Departments 2">
+                </div>
+            </div>
+            <div class="absolute" style="top:10%;right:2%;">
+                <div class="parallax-img overflow-hidden rounded-md shadow-2xl pointer-events-auto"
+                    style="width:15vw;min-width:140px;max-width:240px;aspect-ratio:4/5;" data-speed="0.2"
+                    data-aos="zoom-in" data-aos-delay="500" data-aos-duration="1500">
+                    <img src="assets/03.jpg" class="w-full h-full object-cover" alt="REA Departments 3">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Intro Writeup -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pt-4 pb-16 mb-4 flex flex-col items-center justify-center -mt-12"
+        data-aos="fade-up" style="position:relative;z-index:20;">
+        <div class="flex flex-col justify-center items-center text-center mb-8 w-full">
+            <p id="dept-intro-text"
+                class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto font-medium capitalize text-center text-gray-800 leading-relaxed">
+                The Rural Electrification Agency (REA) operates through a number of specialized
+                departments that work collaboratively to deliver sustainable electrification
+                solutions across Nigeria.
+                Each department plays a critical role in planning, implementing, and supporting
+                the Agency's programs and initiatives.
+            </p>
+        </div>
+    </section>
+
+    <!-- Department Cards -->
+    <section class="max-w-6xl mx-auto px-4 md:px-8 py-8 mb-24 relative z-20" data-aos="fade-up" data-aos-duration="1000">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+            <!-- 1. PR&D -->
+            <div class="dept-card" onclick="openDeptModal('prd')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 1-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Planning, Research &amp; Development (PR&amp;D)</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('prd')" aria-label="Open PR&D">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Project Management -->
+            <div class="dept-card" onclick="openDeptModal('pm')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Project Management Department</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('pm')" aria-label="Open Project Management">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. PIO -->
+            <div class="dept-card" onclick="openDeptModal('pio')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Promotions, Information &amp; Outreach (PIO)</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('pio')" aria-label="Open PIO">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. REF Department -->
+            <div class="dept-card" onclick="openDeptModal('ref')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Rural Electrification Fund (REF) Department</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('ref')" aria-label="Open REF">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. Finance & Accounts -->
+            <div class="dept-card" onclick="openDeptModal('finance')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Finance &amp; Accounts Department</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('finance')" aria-label="Open Finance">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. Procurement -->
+            <div class="dept-card" onclick="openDeptModal('procurement')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Procurement Department</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('procurement')" aria-label="Open Procurement">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7. Legal -->
+            <div class="dept-card" onclick="openDeptModal('legal')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Legal Department</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('legal')" aria-label="Open Legal">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8. Human Resources & Administration -->
+            <div class="dept-card" onclick="openDeptModal('hr')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Human Resources &amp; Administration</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('hr')" aria-label="Open HR">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9. M&E -->
+            <div class="dept-card" onclick="openDeptModal('me')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Monitoring &amp; Evaluation (M&amp;E)</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('me')" aria-label="Open M&E">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 10. Internal Audit -->
+            <div class="dept-card" onclick="openDeptModal('audit')">
+                <div class="dept-card-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Zm3.75 11.625a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                    </svg>
+                </div>
+                <div class="dept-card-body">
+                    <div class="dept-card-title">Internal Audit</div>
+                    <button class="dept-plus-btn" onclick="event.stopPropagation();openDeptModal('audit')" aria-label="Open Internal Audit">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Engineering & Technical Services (removed from main order per request, kept for modal) -->
+
+        </div>
+    </section>
+
+    <!-- ─── Modals ─────────────────────────────────────────────── -->
+
+    <!-- PR&D Modal -->
+    <div id="modal-prd" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-prd'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 1-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Planning, Research &amp; Development (PR&amp;D)</h2>
+                <p class="dept-modal-desc">Responsible for strategic planning, research, and innovation within the Agency. The department conducts studies, develops frameworks, and supports evidence-based decision-making for electrification projects and programs. The department also manages the Agency's information systems, digital platforms, and technology infrastructure, including the REA website and data systems.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Management Modal -->
+    <div id="modal-pm" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-pm'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Project Management Department</h2>
+                <p class="dept-modal-desc">Oversees the implementation of electrification projects across the country. Ensures projects are delivered on time, within scope, and in line with technical and operational standards.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIO Modal -->
+    <div id="modal-pio" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-pio'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 1 8.835-2.535m0 0A23.74 23.74 0 0 1 18.795 3c1.372 0 2.7.112 3.996.33m-4.452 9.36a23.663 23.663 0 0 0 .22-3.19c0-1.147-.08-2.274-.22-3.19m0 6.38a23.663 23.663 0 0 1-.22-3.19c0-1.147.08-2.274.22-3.19"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Promotions, Information &amp; Outreach (PIO)</h2>
+                <p class="dept-modal-desc">Responsible for communication, public engagement, media relations, and stakeholder outreach. Promotes awareness of REA programs and activities.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REF Modal -->
+    <div id="modal-ref" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-ref'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Rural Electrification Fund (REF) Department</h2>
+                <p class="dept-modal-desc">Manages the Rural Electrification Fund, including the administration of grants and funding support for private sector-led electrification projects in underserved communities.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finance Modal -->
+    <div id="modal-finance" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-finance'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Finance &amp; Accounts Department</h2>
+                <p class="dept-modal-desc">Responsible for financial management, budgeting, accounting, and reporting. Ensures transparency and accountability in the use of Agency funds.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Procurement Modal -->
+    <div id="modal-procurement" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-procurement'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Procurement Department</h2>
+                <p class="dept-modal-desc">Handles procurement processes, including tendering, contracting, and vendor management in line with government regulations and best practices.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Modal -->
+    <div id="modal-legal" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-legal'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Legal Department</h2>
+                <p class="dept-modal-desc">Provides legal advisory services, ensures compliance with applicable laws, and manages contracts, agreements, and regulatory matters.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HR Modal -->
+    <div id="modal-hr" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-hr'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Human Resources &amp; Administration</h2>
+                <p class="dept-modal-desc">Manages staff recruitment, welfare, training, and administrative services to support effective operations of the Agency.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- M&E Modal -->
+    <div id="modal-me" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-me'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Monitoring &amp; Evaluation (M&amp;E)</h2>
+                <p class="dept-modal-desc">Tracks and evaluates the performance of projects and programs. Ensures accountability, impact measurement, and continuous improvement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Internal Audit Modal -->
+    <div id="modal-audit" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-audit'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Zm3.75 11.625a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Internal Audit</h2>
+                <p class="dept-modal-desc">Provides independent assurance on financial and operational processes. Ensures compliance with policies and promotes transparency and accountability.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Engineering Modal (kept for completeness, card removed per reorder) -->
+    <div id="modal-eng" class="dept-overlay" onclick="closeDeptModal(this)">
+        <div class="dept-modal-card" onclick="event.stopPropagation()">
+            <button class="dept-close-btn" onclick="closeDeptModal(document.getElementById('modal-eng'))" aria-label="Close">&#x2715;</button>
+            <div class="dept-modal-icon-band">
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l5.653-4.655m5.8-5.8 1.875-1.875a2.652 2.652 0 0 1 3.75 3.75l-1.875 1.875m-5.8 5.8-.094.1-.179.18a3.75 3.75 0 0 1-5.304-5.304l.18-.18.1-.094"/></svg>
+            </div>
+            <div class="dept-modal-body">
+                <h2 class="dept-modal-title">Engineering &amp; Technical Services</h2>
+                <p class="dept-modal-desc">Provides technical expertise for project design, quality assurance, and standardization. Ensures all electrification solutions meet required engineering and safety standards.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal JS -->
+    <script>
+        function openDeptModal(id) {
+            const overlay = document.getElementById('modal-' + id);
+            if (!overlay) return;
+            document.body.style.overflow = 'hidden';
+            overlay.classList.add('open');
+        }
+        function closeDeptModal(overlay) {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.dept-overlay.open').forEach(el => closeDeptModal(el));
+            }
+        });
+    </script>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: false });</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadStickyFooter === 'function') loadStickyFooter();
+
+            // Parallax
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            const parallaxText = document.querySelector('.parallax-text');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (parallaxText) parallaxText.style.transform = `translateY(${scrollY * -0.1}px)`;
+                parallaxImgs.forEach(img => {
+                    const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+                    img.style.transform = `translateY(${scrollY * speed}px)`;
+                });
+            });
+
+            // Word-by-word blur-fade scroll reveal
+            const introEl = document.getElementById('dept-intro-text');
+            if (introEl) {
+                const words = introEl.textContent.trim().split(/\s+/);
+                introEl.innerHTML = '';
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    span.innerText = word;
+                    span.style.display = 'inline-block';
+                    span.className = 'scroll-text-effect';
+                    introEl.appendChild(span);
+                    introEl.appendChild(document.createTextNode(' '));
+                });
+                function calcDelays() {
+                    let curY = -1, lineIdx = -1;
+                    introEl.querySelectorAll('span.scroll-text-effect').forEach(sp => {
+                        if (sp.offsetTop > curY + 5) { lineIdx++; curY = sp.offsetTop; }
+                        sp.style.transitionDelay = `${lineIdx * 0.15}s`;
+                    });
+                }
+                setTimeout(calcDelays, 150);
+                window.addEventListener('resize', calcDelays);
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                        else entry.target.classList.remove('is-visible');
+                    });
+                }, { threshold: 0.2 });
+                obs.observe(introEl);
+            }
+        });
+    </script>
+
+</body>
+</html>

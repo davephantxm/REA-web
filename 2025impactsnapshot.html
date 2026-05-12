@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Impact Snapshot – REA</title>
+    <link rel="icon" type="image/png" href="assets/rea-favicon.png">
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ── Page reset ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Unbounded', sans-serif;
+            background: #0a0f0d;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Full-screen hero ── */
+        .impact-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Background image */
+        .impact-hero__bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/Background1.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.25) saturate(1.2);
+            z-index: 0;
+        }
+
+        /* Subtle green gradient vignette */
+        .impact-hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 60%, rgba(5, 120, 60, 0.30) 0%, transparent 70%),
+                linear-gradient(135deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 40, 20, 0.55) 100%);
+            z-index: 1;
+        }
+
+        /* Decorative animated ring */
+        .impact-hero__ring {
+            position: absolute;
+            width: 680px;
+            height: 680px;
+            border: 1px solid rgba(5, 180, 80, 0.12);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-ring 6s ease-in-out infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .impact-hero__ring:nth-child(3) {
+            width: 900px;
+            height: 900px;
+            border-color: rgba(5, 180, 80, 0.07);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.04);
+            }
+        }
+
+        /* Content box */
+        .impact-hero__content {
+            position: relative;
+            z-index: 10;
+            max-width: 820px;
+            width: 90%;
+            padding: 56px 52px;
+            border-left: 6px solid #05b44a;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 4px 20px 20px 4px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        /* Eyebrow label */
+        .impact-hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #05b44a;
+            margin-bottom: 28px;
+        }
+
+        .impact-hero__eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: #05b44a;
+            border-radius: 2px;
+        }
+
+        /* Main headline – Part 1 */
+        .impact-hero__title-light {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 300;
+            font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+            color: rgba(255, 255, 255, 0.70);
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        /* Main headline – Part 2 (bold) */
+        .impact-hero__title-bold {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.6rem, 4vw, 2.9rem);
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 28px;
+            background: linear-gradient(90deg, #ffffff 60%, #7eedb0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Subtitle / sub-headline */
+        .impact-hero__subtitle {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: clamp(0.95rem, 2vw, 1.18rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.58);
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            padding-top: 22px;
+            margin-top: 4px;
+        }
+
+        .impact-hero__subtitle span {
+            color: #7eedb0;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Fade-up keyframe for the content box */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(36px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .impact-hero__content {
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.25s;
+        }
+
+        /* Download Button */
+        .download-btn {
+            display: inline-block;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffffff;
+            background-color: #05b44a;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 14px rgba(5, 180, 74, 0.4);
+            letter-spacing: 0.05em;
+            margin-top: 10px;
+        }
+
+        .download-btn:hover {
+            background-color: #04933c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 180, 74, 0.6);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            .impact-hero__content {
+                padding: 36px 28px;
+                border-radius: 2px 14px 14px 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Component -->
+    <div id="header"></div>
+
+    <!-- ── 2025 Impact Snapshot Hero ── -->
+    <section class="impact-hero">
+        <!-- Background layers -->
+        <div class="impact-hero__bg"></div>
+        <div class="impact-hero__overlay"></div>
+
+        <!-- Decorative rings -->
+        <div class="impact-hero__ring"></div>
+        <div class="impact-hero__ring"></div>
+
+        <!-- Content -->
+        <div class="impact-hero__content" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <a href="assets/2025snapshot.pdf" download style="display: inline-block; margin-bottom: 2rem;">
+                <img src="assets/2025snapshot.png" alt="2025 Impact Snapshot" style="max-height: 562px; width: auto; max-width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            </a>
+            <a href="assets/2025snapshot.pdf"  class="download-btn">
+                Read Report
+            </a>
+        </div>
+    </section>
+
+    <!-- Sticky Footer Component -->
+    <div id="sticky-footer"></div>
+
+    <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/sticky-footer.js"></script>
+    <script src="script.js"></script>
+    <!-- Background script removed -->
+    <!-- AOS Animate on Scroll JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadHeader();
+            loadStickyFooter();
+        });
+    </script>
+</body>
+
+</html>
